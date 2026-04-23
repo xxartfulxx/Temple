@@ -1,0 +1,227 @@
+{
+  "id": "orchard_sigma",
+  "title": "Orchard Sigma Records",
+  "description": "Orchard Sigma records with exact short answers and cross-document references.",
+  "documents": [
+    {
+      "id": "orchard_sigma_charter",
+      "title": "Orchard Sigma Charter",
+      "text": "# Charter Link\nSummary: The charter ties the agreement to its signing place.\nEntity: orchard treaty, Pearl Orchard\nThe orchard treaty was signed at Pearl Orchard after the storm season.\n\n# Codename Slip\nSummary: A separate slip stores the agreement codename.\nEntity: TRACK-55\nThe codename written on the separate slip was TRACK-55."
+    },
+    {
+      "id": "orchard_sigma_protocol",
+      "title": "Orchard Sigma Protocol",
+      "text": "# Protocol Draft\nSummary: The protocol keeps the agreement codename unchanged.\nEntity: Lina Grove, orchard treaty\nThe protocol drafted by Lina Grove keeps the orchard treaty codename unchanged.\n\n# Relay Note\nSummary: The relay note names the district for the spare relays.\nEntity: RAIL-66, WEST-ORCHARD\nThe spare relays for RAIL-66 were moved to WEST-ORCHARD."
+    },
+    {
+      "id": "orchard_sigma_supplies",
+      "title": "Orchard Sigma Supplies",
+      "text": "# Satchel Record\nSummary: The satchel record stores the herb code for the crossing.\nEntity: FROST-ORCHARD\nThe courier satchel packed for the crossing carried herb code FROST-ORCHARD.\n\n# Remedy Record\nSummary: The remedy kit repeats the same herb code.\nEntity: FROST-ORCHARD\nThe flood remedy kit repeated the same herb code FROST-ORCHARD."
+    },
+    {
+      "id": "orchard_sigma_rename",
+      "title": "Orchard Sigma Rename Slip",
+      "text": "# Rename Note\nSummary: The rename slip identifies the clerk behind the project rename.\nEntity: Beren Vale, Sun Orchard Sigma\nThe clerk who changed Project Sun Orchard to Sun Orchard Sigma was Beren Vale.\n\n# Bell Line\nSummary: The bell line stores the dusk floodgate sequence.\nEntity: SEQ-303\nThe floodgate opens after dusk only with sequence SEQ-303."
+    },
+    {
+      "id": "orchard_sigma_observance",
+      "title": "Orchard Sigma Observance Ledger",
+      "text": "# Review Day\nSummary: The review day entry names the shared review day.\nEntity: DAY-SEVEN\nThe alignment review takes place on DAY-SEVEN.\n\n# Oil Appendix\nSummary: The appendix repeats the oil code shared by two kits.\nEntity: CINDER-OIL\nThe lamp crate and the storm kit both used CINDER-OIL."
+    },
+    {
+      "id": "orchard_sigma_signal",
+      "title": "Orchard Sigma Signal Brief",
+      "text": "# Brief Link\nSummary: The brief link names the first brief author.\nEntity: Rina Holt, switch-channel brief\nThe first switch-channel brief was filed by Rina Holt.\n\n# Alias Line\nSummary: The alias line stores the brief alias.\nEntity: TRACKER-75\nThe alias assigned to that brief was TRACKER-75."
+    },
+    {
+      "id": "orchard_sigma_relay",
+      "title": "Orchard Sigma Relay Patch",
+      "text": "# Patch Header\nSummary: The relay patch keeps the alias from the first brief.\nEntity: Rina Holt, switch-channel brief\nThe relay patch keeps the alias from Rina Holt's first switch-channel brief.\n\n# Crystal Shelf\nSummary: The shelf line names the crystal room.\nEntity: ROOM-R6\nThe spare relay crystal was stored in ROOM-R6."
+    },
+    {
+      "id": "orchard_sigma_shutters",
+      "title": "Orchard Sigma Shutter Record",
+      "text": "# Shutter Line\nSummary: The shutter line stores the eclipse shutter sequence.\nEntity: SEQ-880\nThe eclipse shutters lower only with sequence SEQ-880.\n\n# Audit Window\nSummary: The audit window stores the shared audit day and seal color.\nEntity: DAY-SEVEN, SILVER\nThe alignment audit begins on DAY-SEVEN. Inspectors attach the SILVER seal before the roof winch test."
+    },
+    {
+      "id": "orchard_sigma_intake",
+      "title": "Orchard Sigma Intake Vault",
+      "text": "# Valve Note\nSummary: The valve note stores the intake gate code.\nEntity: VALVE-27\nThe intake gate can cycle only after valve code VALVE-27 is entered.\n\n# Shelf Record\nSummary: The shelf record stores the archive seal shelf.\nEntity: SHELF-E6\nThe archive seal waited on SHELF-E6 before inspection."
+    },
+    {
+      "id": "orchard_sigma_convoy",
+      "title": "Orchard Sigma Convoy Register",
+      "text": "# Crate Stamp\nSummary: The crate stamp stores the night convoy code.\nEntity: CRATE-95\nThe night convoy crate was stamped with CRATE-95.\n\n# Ledger Office\nSummary: The ledger office line names the office keeping the duplicate ledger.\nEntity: BLOOM-OFFICE\nThe duplicate ledger was kept in BLOOM-OFFICE."
+    },
+    {
+      "id": "orchard_sigma_sentinel",
+      "title": "Orchard Sigma Sentinel Roll",
+      "text": "# Badge Roll\nSummary: The badge roll stores the dock sentinel identifier.\nEntity: BADGE-52\nThe dock sentinel was assigned badge id BADGE-52.\n\n# Crossmark\nSummary: The crossmark repeats the sentinel badge for patrol copies.\nEntity: BADGE-52\nPatrol copies repeated the same badge id BADGE-52."
+    }
+  ],
+  "questions": [
+    {
+      "id": "orchard_sigma_q01",
+      "prompt": "What codename did Lina Grove keep from the orchard treaty signed at Pearl Orchard?",
+      "answer": "TRACK-55",
+      "evidence": [
+        "orchard_sigma_charter",
+        "orchard_sigma_protocol"
+      ]
+    },
+    {
+      "id": "orchard_sigma_q02",
+      "prompt": "Where was the orchard treaty signed?",
+      "answer": "Pearl Orchard",
+      "evidence": [
+        "orchard_sigma_charter"
+      ]
+    },
+    {
+      "id": "orchard_sigma_q03",
+      "prompt": "Who kept the orchard treaty codename unchanged in the new protocol?",
+      "answer": "Lina Grove",
+      "evidence": [
+        "orchard_sigma_protocol"
+      ]
+    },
+    {
+      "id": "orchard_sigma_q04",
+      "prompt": "What district stores the spare relays for RAIL-66?",
+      "answer": "WEST-ORCHARD",
+      "evidence": [
+        "orchard_sigma_protocol"
+      ]
+    },
+    {
+      "id": "orchard_sigma_q05",
+      "prompt": "What herb code appears in both the courier satchel and the flood remedy kit?",
+      "answer": "FROST-ORCHARD",
+      "evidence": [
+        "orchard_sigma_supplies"
+      ]
+    },
+    {
+      "id": "orchard_sigma_q06",
+      "prompt": "Who changed Project Sun Orchard to Sun Orchard Sigma?",
+      "answer": "Beren Vale",
+      "evidence": [
+        "orchard_sigma_rename"
+      ]
+    },
+    {
+      "id": "orchard_sigma_q07",
+      "prompt": "What sequence opens the floodgate after dusk?",
+      "answer": "SEQ-303",
+      "evidence": [
+        "orchard_sigma_rename"
+      ]
+    },
+    {
+      "id": "orchard_sigma_q08",
+      "prompt": "What day is shared by the alignment review and the alignment audit?",
+      "answer": "DAY-SEVEN",
+      "evidence": [
+        "orchard_sigma_observance",
+        "orchard_sigma_shutters"
+      ]
+    },
+    {
+      "id": "orchard_sigma_q09",
+      "prompt": "What oil code is shared by the lamp crate and the storm kit?",
+      "answer": "CINDER-OIL",
+      "evidence": [
+        "orchard_sigma_observance"
+      ]
+    },
+    {
+      "id": "orchard_sigma_q10",
+      "prompt": "Who filed the first switch-channel brief?",
+      "answer": "Rina Holt",
+      "evidence": [
+        "orchard_sigma_signal"
+      ]
+    },
+    {
+      "id": "orchard_sigma_q11",
+      "prompt": "What alias did the relay patch keep from Rina Holt's first switch-channel brief?",
+      "answer": "TRACKER-75",
+      "evidence": [
+        "orchard_sigma_signal",
+        "orchard_sigma_relay"
+      ]
+    },
+    {
+      "id": "orchard_sigma_q12",
+      "prompt": "What room stored the spare relay crystal?",
+      "answer": "ROOM-R6",
+      "evidence": [
+        "orchard_sigma_relay"
+      ]
+    },
+    {
+      "id": "orchard_sigma_q13",
+      "prompt": "What sequence lowers the eclipse shutters?",
+      "answer": "SEQ-880",
+      "evidence": [
+        "orchard_sigma_shutters"
+      ]
+    },
+    {
+      "id": "orchard_sigma_q14",
+      "prompt": "What valve code is required before the intake gate can cycle?",
+      "answer": "VALVE-27",
+      "evidence": [
+        "orchard_sigma_intake"
+      ]
+    },
+    {
+      "id": "orchard_sigma_q15",
+      "prompt": "Which shelf held the archive seal before inspection?",
+      "answer": "SHELF-E6",
+      "evidence": [
+        "orchard_sigma_intake"
+      ]
+    },
+    {
+      "id": "orchard_sigma_q16",
+      "prompt": "What color seal had to be attached before the roof winch test?",
+      "answer": "SILVER",
+      "evidence": [
+        "orchard_sigma_shutters"
+      ]
+    },
+    {
+      "id": "orchard_sigma_q17",
+      "prompt": "What caravan code was stamped on the night convoy crate?",
+      "answer": "CRATE-95",
+      "evidence": [
+        "orchard_sigma_convoy"
+      ]
+    },
+    {
+      "id": "orchard_sigma_q18",
+      "prompt": "Which office kept the duplicate ledger?",
+      "answer": "BLOOM-OFFICE",
+      "evidence": [
+        "orchard_sigma_convoy"
+      ]
+    },
+    {
+      "id": "orchard_sigma_q19",
+      "prompt": "What badge id was assigned to the dock sentinel?",
+      "answer": "BADGE-52",
+      "evidence": [
+        "orchard_sigma_sentinel"
+      ]
+    },
+    {
+      "id": "orchard_sigma_q20",
+      "prompt": "Which new name replaced Project Sun Orchard?",
+      "answer": "Sun Orchard Sigma",
+      "evidence": [
+        "orchard_sigma_rename"
+      ]
+    }
+  ]
+}

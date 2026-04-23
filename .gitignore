@@ -1,0 +1,7 @@
+.temple/
+output/
+snapshots/
+benchmarks/results/
+proof/results/
+__pycache__/
+*.pyc

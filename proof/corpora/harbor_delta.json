@@ -1,0 +1,227 @@
+{
+  "id": "harbor_delta",
+  "title": "Harbor Delta Records",
+  "description": "Harbor Delta records with exact short answers and cross-document references.",
+  "documents": [
+    {
+      "id": "harbor_delta_charter",
+      "title": "Harbor Delta Charter",
+      "text": "# Charter Link\nSummary: The charter ties the agreement to its signing place.\nEntity: harbor bond, Lantern Bay\nThe harbor bond was signed at Lantern Bay after the storm season.\n\n# Codename Slip\nSummary: A separate slip stores the agreement codename.\nEntity: VERDANT-24\nThe codename written on the separate slip was VERDANT-24."
+    },
+    {
+      "id": "harbor_delta_protocol",
+      "title": "Harbor Delta Protocol",
+      "text": "# Protocol Draft\nSummary: The protocol keeps the agreement codename unchanged.\nEntity: Mira Sol, harbor bond\nThe protocol drafted by Mira Sol keeps the harbor bond codename unchanged.\n\n# Relay Note\nSummary: The relay note names the district for the spare relays.\nEntity: ARBOR-35, SOUTH-HARBOR\nThe spare relays for ARBOR-35 were moved to SOUTH-HARBOR."
+    },
+    {
+      "id": "harbor_delta_supplies",
+      "title": "Harbor Delta Supplies",
+      "text": "# Satchel Record\nSummary: The satchel record stores the herb code for the crossing.\nEntity: MOSS-HARBOR\nThe courier satchel packed for the crossing carried herb code MOSS-HARBOR.\n\n# Remedy Record\nSummary: The remedy kit repeats the same herb code.\nEntity: MOSS-HARBOR\nThe flood remedy kit repeated the same herb code MOSS-HARBOR."
+    },
+    {
+      "id": "harbor_delta_rename",
+      "title": "Harbor Delta Rename Slip",
+      "text": "# Rename Note\nSummary: The rename slip identifies the clerk behind the project rename.\nEntity: Iven Mar, Glasswake Delta\nThe clerk who changed Project Glasswake to Glasswake Delta was Iven Mar.\n\n# Bell Line\nSummary: The bell line stores the dusk floodgate sequence.\nEntity: SEQ-181\nThe floodgate opens after dusk only with sequence SEQ-181."
+    },
+    {
+      "id": "harbor_delta_observance",
+      "title": "Harbor Delta Observance Ledger",
+      "text": "# Review Day\nSummary: The review day entry names the shared review day.\nEntity: DAY-ELEVEN\nThe alignment review takes place on DAY-ELEVEN.\n\n# Oil Appendix\nSummary: The appendix repeats the oil code shared by two kits.\nEntity: CEDAR-OIL\nThe lamp crate and the storm kit both used CEDAR-OIL."
+    },
+    {
+      "id": "harbor_delta_signal",
+      "title": "Harbor Delta Signal Brief",
+      "text": "# Brief Link\nSummary: The brief link names the first brief author.\nEntity: Milo Reed, canopy brief\nThe first canopy brief was filed by Milo Reed.\n\n# Alias Line\nSummary: The alias line stores the brief alias.\nEntity: ORCHID-44\nThe alias assigned to that brief was ORCHID-44."
+    },
+    {
+      "id": "harbor_delta_relay",
+      "title": "Harbor Delta Relay Patch",
+      "text": "# Patch Header\nSummary: The relay patch keeps the alias from the first brief.\nEntity: Milo Reed, canopy brief\nThe relay patch keeps the alias from Milo Reed's first canopy brief.\n\n# Crystal Shelf\nSummary: The shelf line names the crystal room.\nEntity: ROOM-G3\nThe spare relay crystal was stored in ROOM-G3."
+    },
+    {
+      "id": "harbor_delta_shutters",
+      "title": "Harbor Delta Shutter Record",
+      "text": "# Shutter Line\nSummary: The shutter line stores the eclipse shutter sequence.\nEntity: SEQ-144\nThe eclipse shutters lower only with sequence SEQ-144.\n\n# Audit Window\nSummary: The audit window stores the shared audit day and seal color.\nEntity: DAY-ELEVEN, GREEN\nThe alignment audit begins on DAY-ELEVEN. Inspectors attach the GREEN seal before the roof winch test."
+    },
+    {
+      "id": "harbor_delta_intake",
+      "title": "Harbor Delta Intake Vault",
+      "text": "# Valve Note\nSummary: The valve note stores the intake gate code.\nEntity: VALVE-72\nThe intake gate can cycle only after valve code VALVE-72 is entered.\n\n# Shelf Record\nSummary: The shelf record stores the archive seal shelf.\nEntity: SHELF-B5\nThe archive seal waited on SHELF-B5 before inspection."
+    },
+    {
+      "id": "harbor_delta_convoy",
+      "title": "Harbor Delta Convoy Register",
+      "text": "# Crate Stamp\nSummary: The crate stamp stores the night convoy code.\nEntity: CRATE-53\nThe night convoy crate was stamped with CRATE-53.\n\n# Ledger Office\nSummary: The ledger office line names the office keeping the duplicate ledger.\nEntity: TIDE-OFFICE\nThe duplicate ledger was kept in TIDE-OFFICE."
+    },
+    {
+      "id": "harbor_delta_sentinel",
+      "title": "Harbor Delta Sentinel Roll",
+      "text": "# Badge Roll\nSummary: The badge roll stores the dock sentinel identifier.\nEntity: BADGE-44\nThe dock sentinel was assigned badge id BADGE-44.\n\n# Crossmark\nSummary: The crossmark repeats the sentinel badge for patrol copies.\nEntity: BADGE-44\nPatrol copies repeated the same badge id BADGE-44."
+    }
+  ],
+  "questions": [
+    {
+      "id": "harbor_delta_q01",
+      "prompt": "What codename did Mira Sol keep from the harbor bond signed at Lantern Bay?",
+      "answer": "VERDANT-24",
+      "evidence": [
+        "harbor_delta_charter",
+        "harbor_delta_protocol"
+      ]
+    },
+    {
+      "id": "harbor_delta_q02",
+      "prompt": "Where was the harbor bond signed?",
+      "answer": "Lantern Bay",
+      "evidence": [
+        "harbor_delta_charter"
+      ]
+    },
+    {
+      "id": "harbor_delta_q03",
+      "prompt": "Who kept the harbor bond codename unchanged in the new protocol?",
+      "answer": "Mira Sol",
+      "evidence": [
+        "harbor_delta_protocol"
+      ]
+    },
+    {
+      "id": "harbor_delta_q04",
+      "prompt": "What district stores the spare relays for ARBOR-35?",
+      "answer": "SOUTH-HARBOR",
+      "evidence": [
+        "harbor_delta_protocol"
+      ]
+    },
+    {
+      "id": "harbor_delta_q05",
+      "prompt": "What herb code appears in both the courier satchel and the flood remedy kit?",
+      "answer": "MOSS-HARBOR",
+      "evidence": [
+        "harbor_delta_supplies"
+      ]
+    },
+    {
+      "id": "harbor_delta_q06",
+      "prompt": "Who changed Project Glasswake to Glasswake Delta?",
+      "answer": "Iven Mar",
+      "evidence": [
+        "harbor_delta_rename"
+      ]
+    },
+    {
+      "id": "harbor_delta_q07",
+      "prompt": "What sequence opens the floodgate after dusk?",
+      "answer": "SEQ-181",
+      "evidence": [
+        "harbor_delta_rename"
+      ]
+    },
+    {
+      "id": "harbor_delta_q08",
+      "prompt": "What day is shared by the alignment review and the alignment audit?",
+      "answer": "DAY-ELEVEN",
+      "evidence": [
+        "harbor_delta_observance",
+        "harbor_delta_shutters"
+      ]
+    },
+    {
+      "id": "harbor_delta_q09",
+      "prompt": "What oil code is shared by the lamp crate and the storm kit?",
+      "answer": "CEDAR-OIL",
+      "evidence": [
+        "harbor_delta_observance"
+      ]
+    },
+    {
+      "id": "harbor_delta_q10",
+      "prompt": "Who filed the first canopy brief?",
+      "answer": "Milo Reed",
+      "evidence": [
+        "harbor_delta_signal"
+      ]
+    },
+    {
+      "id": "harbor_delta_q11",
+      "prompt": "What alias did the relay patch keep from Milo Reed's first canopy brief?",
+      "answer": "ORCHID-44",
+      "evidence": [
+        "harbor_delta_signal",
+        "harbor_delta_relay"
+      ]
+    },
+    {
+      "id": "harbor_delta_q12",
+      "prompt": "What room stored the spare relay crystal?",
+      "answer": "ROOM-G3",
+      "evidence": [
+        "harbor_delta_relay"
+      ]
+    },
+    {
+      "id": "harbor_delta_q13",
+      "prompt": "What sequence lowers the eclipse shutters?",
+      "answer": "SEQ-144",
+      "evidence": [
+        "harbor_delta_shutters"
+      ]
+    },
+    {
+      "id": "harbor_delta_q14",
+      "prompt": "What valve code is required before the intake gate can cycle?",
+      "answer": "VALVE-72",
+      "evidence": [
+        "harbor_delta_intake"
+      ]
+    },
+    {
+      "id": "harbor_delta_q15",
+      "prompt": "Which shelf held the archive seal before inspection?",
+      "answer": "SHELF-B5",
+      "evidence": [
+        "harbor_delta_intake"
+      ]
+    },
+    {
+      "id": "harbor_delta_q16",
+      "prompt": "What color seal had to be attached before the roof winch test?",
+      "answer": "GREEN",
+      "evidence": [
+        "harbor_delta_shutters"
+      ]
+    },
+    {
+      "id": "harbor_delta_q17",
+      "prompt": "What caravan code was stamped on the night convoy crate?",
+      "answer": "CRATE-53",
+      "evidence": [
+        "harbor_delta_convoy"
+      ]
+    },
+    {
+      "id": "harbor_delta_q18",
+      "prompt": "Which office kept the duplicate ledger?",
+      "answer": "TIDE-OFFICE",
+      "evidence": [
+        "harbor_delta_convoy"
+      ]
+    },
+    {
+      "id": "harbor_delta_q19",
+      "prompt": "What badge id was assigned to the dock sentinel?",
+      "answer": "BADGE-44",
+      "evidence": [
+        "harbor_delta_sentinel"
+      ]
+    },
+    {
+      "id": "harbor_delta_q20",
+      "prompt": "Which new name replaced Project Glasswake?",
+      "answer": "Glasswake Delta",
+      "evidence": [
+        "harbor_delta_rename"
+      ]
+    }
+  ]
+}

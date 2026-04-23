@@ -1,0 +1,227 @@
+{
+  "id": "transit_gamma",
+  "title": "Transit Gamma Records",
+  "description": "Transit Gamma records with exact short answers and cross-document references.",
+  "documents": [
+    {
+      "id": "transit_gamma_charter",
+      "title": "Transit Gamma Charter",
+      "text": "# Charter Link\nSummary: The charter ties the agreement to its signing place.\nEntity: transit pact, Bridgepoint\nThe transit pact was signed at Bridgepoint after the storm season.\n\n# Codename Slip\nSummary: A separate slip stores the agreement codename.\nEntity: CINDER-63\nThe codename written on the separate slip was CINDER-63."
+    },
+    {
+      "id": "transit_gamma_protocol",
+      "title": "Transit Gamma Protocol",
+      "text": "# Protocol Draft\nSummary: The protocol keeps the agreement codename unchanged.\nEntity: Dara Pike, transit pact\nThe protocol drafted by Dara Pike keeps the transit pact codename unchanged.\n\n# Relay Note\nSummary: The relay note names the district for the spare relays.\nEntity: ANVIL-74, IRON-TRANSIT\nThe spare relays for ANVIL-74 were moved to IRON-TRANSIT."
+    },
+    {
+      "id": "transit_gamma_supplies",
+      "title": "Transit Gamma Supplies",
+      "text": "# Satchel Record\nSummary: The satchel record stores the herb code for the crossing.\nEntity: RED-TRANSIT\nThe courier satchel packed for the crossing carried herb code RED-TRANSIT.\n\n# Remedy Record\nSummary: The remedy kit repeats the same herb code.\nEntity: RED-TRANSIT\nThe flood remedy kit repeated the same herb code RED-TRANSIT."
+    },
+    {
+      "id": "transit_gamma_rename",
+      "title": "Transit Gamma Rename Slip",
+      "text": "# Rename Note\nSummary: The rename slip identifies the clerk behind the project rename.\nEntity: Keir Holt, Signal Run Gamma\nThe clerk who changed Project Signal Run to Signal Run Gamma was Keir Holt.\n\n# Bell Line\nSummary: The bell line stores the dusk floodgate sequence.\nEntity: SEQ-318\nThe floodgate opens after dusk only with sequence SEQ-318."
+    },
+    {
+      "id": "transit_gamma_observance",
+      "title": "Transit Gamma Observance Ledger",
+      "text": "# Review Day\nSummary: The review day entry names the shared review day.\nEntity: DAY-THREE\nThe alignment review takes place on DAY-THREE.\n\n# Oil Appendix\nSummary: The appendix repeats the oil code shared by two kits.\nEntity: EMBER-OIL\nThe lamp crate and the storm kit both used EMBER-OIL."
+    },
+    {
+      "id": "transit_gamma_signal",
+      "title": "Transit Gamma Signal Brief",
+      "text": "# Brief Link\nSummary: The brief link names the first brief author.\nEntity: Jalen Pyre, smoke-channel brief\nThe first smoke-channel brief was filed by Jalen Pyre.\n\n# Alias Line\nSummary: The alias line stores the brief alias.\nEntity: FORGE-83\nThe alias assigned to that brief was FORGE-83."
+    },
+    {
+      "id": "transit_gamma_relay",
+      "title": "Transit Gamma Relay Patch",
+      "text": "# Patch Header\nSummary: The relay patch keeps the alias from the first brief.\nEntity: Jalen Pyre, smoke-channel brief\nThe relay patch keeps the alias from Jalen Pyre's first smoke-channel brief.\n\n# Crystal Shelf\nSummary: The shelf line names the crystal room.\nEntity: ROOM-F7\nThe spare relay crystal was stored in ROOM-F7."
+    },
+    {
+      "id": "transit_gamma_shutters",
+      "title": "Transit Gamma Shutter Record",
+      "text": "# Shutter Line\nSummary: The shutter line stores the eclipse shutter sequence.\nEntity: SEQ-616\nThe eclipse shutters lower only with sequence SEQ-616.\n\n# Audit Window\nSummary: The audit window stores the shared audit day and seal color.\nEntity: DAY-THREE, IRON\nThe alignment audit begins on DAY-THREE. Inspectors attach the IRON seal before the roof winch test."
+    },
+    {
+      "id": "transit_gamma_intake",
+      "title": "Transit Gamma Intake Vault",
+      "text": "# Valve Note\nSummary: The valve note stores the intake gate code.\nEntity: VALVE-63\nThe intake gate can cycle only after valve code VALVE-63 is entered.\n\n# Shelf Record\nSummary: The shelf record stores the archive seal shelf.\nEntity: SHELF-D4\nThe archive seal waited on SHELF-D4 before inspection."
+    },
+    {
+      "id": "transit_gamma_convoy",
+      "title": "Transit Gamma Convoy Register",
+      "text": "# Crate Stamp\nSummary: The crate stamp stores the night convoy code.\nEntity: CRATE-64\nThe night convoy crate was stamped with CRATE-64.\n\n# Ledger Office\nSummary: The ledger office line names the office keeping the duplicate ledger.\nEntity: RAIL-OFFICE\nThe duplicate ledger was kept in RAIL-OFFICE."
+    },
+    {
+      "id": "transit_gamma_sentinel",
+      "title": "Transit Gamma Sentinel Roll",
+      "text": "# Badge Roll\nSummary: The badge roll stores the dock sentinel identifier.\nEntity: BADGE-31\nThe dock sentinel was assigned badge id BADGE-31.\n\n# Crossmark\nSummary: The crossmark repeats the sentinel badge for patrol copies.\nEntity: BADGE-31\nPatrol copies repeated the same badge id BADGE-31."
+    }
+  ],
+  "questions": [
+    {
+      "id": "transit_gamma_q01",
+      "prompt": "What codename did Dara Pike keep from the transit pact signed at Bridgepoint?",
+      "answer": "CINDER-63",
+      "evidence": [
+        "transit_gamma_charter",
+        "transit_gamma_protocol"
+      ]
+    },
+    {
+      "id": "transit_gamma_q02",
+      "prompt": "Where was the transit pact signed?",
+      "answer": "Bridgepoint",
+      "evidence": [
+        "transit_gamma_charter"
+      ]
+    },
+    {
+      "id": "transit_gamma_q03",
+      "prompt": "Who kept the transit pact codename unchanged in the new protocol?",
+      "answer": "Dara Pike",
+      "evidence": [
+        "transit_gamma_protocol"
+      ]
+    },
+    {
+      "id": "transit_gamma_q04",
+      "prompt": "What district stores the spare relays for ANVIL-74?",
+      "answer": "IRON-TRANSIT",
+      "evidence": [
+        "transit_gamma_protocol"
+      ]
+    },
+    {
+      "id": "transit_gamma_q05",
+      "prompt": "What herb code appears in both the courier satchel and the flood remedy kit?",
+      "answer": "RED-TRANSIT",
+      "evidence": [
+        "transit_gamma_supplies"
+      ]
+    },
+    {
+      "id": "transit_gamma_q06",
+      "prompt": "Who changed Project Signal Run to Signal Run Gamma?",
+      "answer": "Keir Holt",
+      "evidence": [
+        "transit_gamma_rename"
+      ]
+    },
+    {
+      "id": "transit_gamma_q07",
+      "prompt": "What sequence opens the floodgate after dusk?",
+      "answer": "SEQ-318",
+      "evidence": [
+        "transit_gamma_rename"
+      ]
+    },
+    {
+      "id": "transit_gamma_q08",
+      "prompt": "What day is shared by the alignment review and the alignment audit?",
+      "answer": "DAY-THREE",
+      "evidence": [
+        "transit_gamma_observance",
+        "transit_gamma_shutters"
+      ]
+    },
+    {
+      "id": "transit_gamma_q09",
+      "prompt": "What oil code is shared by the lamp crate and the storm kit?",
+      "answer": "EMBER-OIL",
+      "evidence": [
+        "transit_gamma_observance"
+      ]
+    },
+    {
+      "id": "transit_gamma_q10",
+      "prompt": "Who filed the first smoke-channel brief?",
+      "answer": "Jalen Pyre",
+      "evidence": [
+        "transit_gamma_signal"
+      ]
+    },
+    {
+      "id": "transit_gamma_q11",
+      "prompt": "What alias did the relay patch keep from Jalen Pyre's first smoke-channel brief?",
+      "answer": "FORGE-83",
+      "evidence": [
+        "transit_gamma_signal",
+        "transit_gamma_relay"
+      ]
+    },
+    {
+      "id": "transit_gamma_q12",
+      "prompt": "What room stored the spare relay crystal?",
+      "answer": "ROOM-F7",
+      "evidence": [
+        "transit_gamma_relay"
+      ]
+    },
+    {
+      "id": "transit_gamma_q13",
+      "prompt": "What sequence lowers the eclipse shutters?",
+      "answer": "SEQ-616",
+      "evidence": [
+        "transit_gamma_shutters"
+      ]
+    },
+    {
+      "id": "transit_gamma_q14",
+      "prompt": "What valve code is required before the intake gate can cycle?",
+      "answer": "VALVE-63",
+      "evidence": [
+        "transit_gamma_intake"
+      ]
+    },
+    {
+      "id": "transit_gamma_q15",
+      "prompt": "Which shelf held the archive seal before inspection?",
+      "answer": "SHELF-D4",
+      "evidence": [
+        "transit_gamma_intake"
+      ]
+    },
+    {
+      "id": "transit_gamma_q16",
+      "prompt": "What color seal had to be attached before the roof winch test?",
+      "answer": "IRON",
+      "evidence": [
+        "transit_gamma_shutters"
+      ]
+    },
+    {
+      "id": "transit_gamma_q17",
+      "prompt": "What caravan code was stamped on the night convoy crate?",
+      "answer": "CRATE-64",
+      "evidence": [
+        "transit_gamma_convoy"
+      ]
+    },
+    {
+      "id": "transit_gamma_q18",
+      "prompt": "Which office kept the duplicate ledger?",
+      "answer": "RAIL-OFFICE",
+      "evidence": [
+        "transit_gamma_convoy"
+      ]
+    },
+    {
+      "id": "transit_gamma_q19",
+      "prompt": "What badge id was assigned to the dock sentinel?",
+      "answer": "BADGE-31",
+      "evidence": [
+        "transit_gamma_sentinel"
+      ]
+    },
+    {
+      "id": "transit_gamma_q20",
+      "prompt": "Which new name replaced Project Signal Run?",
+      "answer": "Signal Run Gamma",
+      "evidence": [
+        "transit_gamma_rename"
+      ]
+    }
+  ]
+}

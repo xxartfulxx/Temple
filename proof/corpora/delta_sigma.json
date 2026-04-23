@@ -1,0 +1,227 @@
+{
+  "id": "delta_sigma",
+  "title": "Delta Sigma Records",
+  "description": "Delta Sigma records with exact short answers and cross-document references.",
+  "documents": [
+    {
+      "id": "delta_sigma_charter",
+      "title": "Delta Sigma Charter",
+      "text": "# Charter Link\nSummary: The charter ties the agreement to its signing place.\nEntity: delta treaty, Marrow Dock\nThe delta treaty was signed at Marrow Dock after the storm season.\n\n# Codename Slip\nSummary: A separate slip stores the agreement codename.\nEntity: TRACK-95\nThe codename written on the separate slip was TRACK-95."
+    },
+    {
+      "id": "delta_sigma_protocol",
+      "title": "Delta Sigma Protocol",
+      "text": "# Protocol Draft\nSummary: The protocol keeps the agreement codename unchanged.\nEntity: Tali Venn, delta treaty\nThe protocol drafted by Tali Venn keeps the delta treaty codename unchanged.\n\n# Relay Note\nSummary: The relay note names the district for the spare relays.\nEntity: RAIL-106, WEST-DELTA\nThe spare relays for RAIL-106 were moved to WEST-DELTA."
+    },
+    {
+      "id": "delta_sigma_supplies",
+      "title": "Delta Sigma Supplies",
+      "text": "# Satchel Record\nSummary: The satchel record stores the herb code for the crossing.\nEntity: FROST-DELTA\nThe courier satchel packed for the crossing carried herb code FROST-DELTA.\n\n# Remedy Record\nSummary: The remedy kit repeats the same herb code.\nEntity: FROST-DELTA\nThe flood remedy kit repeated the same herb code FROST-DELTA."
+    },
+    {
+      "id": "delta_sigma_rename",
+      "title": "Delta Sigma Rename Slip",
+      "text": "# Rename Note\nSummary: The rename slip identifies the clerk behind the project rename.\nEntity: Faron Pike, River Glass Sigma\nThe clerk who changed Project River Glass to River Glass Sigma was Faron Pike.\n\n# Bell Line\nSummary: The bell line stores the dusk floodgate sequence.\nEntity: SEQ-451\nThe floodgate opens after dusk only with sequence SEQ-451."
+    },
+    {
+      "id": "delta_sigma_observance",
+      "title": "Delta Sigma Observance Ledger",
+      "text": "# Review Day\nSummary: The review day entry names the shared review day.\nEntity: DAY-SEVEN\nThe alignment review takes place on DAY-SEVEN.\n\n# Oil Appendix\nSummary: The appendix repeats the oil code shared by two kits.\nEntity: CINDER-OIL\nThe lamp crate and the storm kit both used CINDER-OIL."
+    },
+    {
+      "id": "delta_sigma_signal",
+      "title": "Delta Sigma Signal Brief",
+      "text": "# Brief Link\nSummary: The brief link names the first brief author.\nEntity: Rina Holt, switch-channel brief\nThe first switch-channel brief was filed by Rina Holt.\n\n# Alias Line\nSummary: The alias line stores the brief alias.\nEntity: TRACKER-115\nThe alias assigned to that brief was TRACKER-115."
+    },
+    {
+      "id": "delta_sigma_relay",
+      "title": "Delta Sigma Relay Patch",
+      "text": "# Patch Header\nSummary: The relay patch keeps the alias from the first brief.\nEntity: Rina Holt, switch-channel brief\nThe relay patch keeps the alias from Rina Holt's first switch-channel brief.\n\n# Crystal Shelf\nSummary: The shelf line names the crystal room.\nEntity: ROOM-R10\nThe spare relay crystal was stored in ROOM-R10."
+    },
+    {
+      "id": "delta_sigma_shutters",
+      "title": "Delta Sigma Shutter Record",
+      "text": "# Shutter Line\nSummary: The shutter line stores the eclipse shutter sequence.\nEntity: SEQ-880\nThe eclipse shutters lower only with sequence SEQ-880.\n\n# Audit Window\nSummary: The audit window stores the shared audit day and seal color.\nEntity: DAY-SEVEN, SILVER\nThe alignment audit begins on DAY-SEVEN. Inspectors attach the SILVER seal before the roof winch test."
+    },
+    {
+      "id": "delta_sigma_intake",
+      "title": "Delta Sigma Intake Vault",
+      "text": "# Valve Note\nSummary: The valve note stores the intake gate code.\nEntity: VALVE-27\nThe intake gate can cycle only after valve code VALVE-27 is entered.\n\n# Shelf Record\nSummary: The shelf record stores the archive seal shelf.\nEntity: SHELF-E6\nThe archive seal waited on SHELF-E6 before inspection."
+    },
+    {
+      "id": "delta_sigma_convoy",
+      "title": "Delta Sigma Convoy Register",
+      "text": "# Crate Stamp\nSummary: The crate stamp stores the night convoy code.\nEntity: CRATE-95\nThe night convoy crate was stamped with CRATE-95.\n\n# Ledger Office\nSummary: The ledger office line names the office keeping the duplicate ledger.\nEntity: DELTA-OFFICE\nThe duplicate ledger was kept in DELTA-OFFICE."
+    },
+    {
+      "id": "delta_sigma_sentinel",
+      "title": "Delta Sigma Sentinel Roll",
+      "text": "# Badge Roll\nSummary: The badge roll stores the dock sentinel identifier.\nEntity: BADGE-52\nThe dock sentinel was assigned badge id BADGE-52.\n\n# Crossmark\nSummary: The crossmark repeats the sentinel badge for patrol copies.\nEntity: BADGE-52\nPatrol copies repeated the same badge id BADGE-52."
+    }
+  ],
+  "questions": [
+    {
+      "id": "delta_sigma_q01",
+      "prompt": "What codename did Tali Venn keep from the delta treaty signed at Marrow Dock?",
+      "answer": "TRACK-95",
+      "evidence": [
+        "delta_sigma_charter",
+        "delta_sigma_protocol"
+      ]
+    },
+    {
+      "id": "delta_sigma_q02",
+      "prompt": "Where was the delta treaty signed?",
+      "answer": "Marrow Dock",
+      "evidence": [
+        "delta_sigma_charter"
+      ]
+    },
+    {
+      "id": "delta_sigma_q03",
+      "prompt": "Who kept the delta treaty codename unchanged in the new protocol?",
+      "answer": "Tali Venn",
+      "evidence": [
+        "delta_sigma_protocol"
+      ]
+    },
+    {
+      "id": "delta_sigma_q04",
+      "prompt": "What district stores the spare relays for RAIL-106?",
+      "answer": "WEST-DELTA",
+      "evidence": [
+        "delta_sigma_protocol"
+      ]
+    },
+    {
+      "id": "delta_sigma_q05",
+      "prompt": "What herb code appears in both the courier satchel and the flood remedy kit?",
+      "answer": "FROST-DELTA",
+      "evidence": [
+        "delta_sigma_supplies"
+      ]
+    },
+    {
+      "id": "delta_sigma_q06",
+      "prompt": "Who changed Project River Glass to River Glass Sigma?",
+      "answer": "Faron Pike",
+      "evidence": [
+        "delta_sigma_rename"
+      ]
+    },
+    {
+      "id": "delta_sigma_q07",
+      "prompt": "What sequence opens the floodgate after dusk?",
+      "answer": "SEQ-451",
+      "evidence": [
+        "delta_sigma_rename"
+      ]
+    },
+    {
+      "id": "delta_sigma_q08",
+      "prompt": "What day is shared by the alignment review and the alignment audit?",
+      "answer": "DAY-SEVEN",
+      "evidence": [
+        "delta_sigma_observance",
+        "delta_sigma_shutters"
+      ]
+    },
+    {
+      "id": "delta_sigma_q09",
+      "prompt": "What oil code is shared by the lamp crate and the storm kit?",
+      "answer": "CINDER-OIL",
+      "evidence": [
+        "delta_sigma_observance"
+      ]
+    },
+    {
+      "id": "delta_sigma_q10",
+      "prompt": "Who filed the first switch-channel brief?",
+      "answer": "Rina Holt",
+      "evidence": [
+        "delta_sigma_signal"
+      ]
+    },
+    {
+      "id": "delta_sigma_q11",
+      "prompt": "What alias did the relay patch keep from Rina Holt's first switch-channel brief?",
+      "answer": "TRACKER-115",
+      "evidence": [
+        "delta_sigma_signal",
+        "delta_sigma_relay"
+      ]
+    },
+    {
+      "id": "delta_sigma_q12",
+      "prompt": "What room stored the spare relay crystal?",
+      "answer": "ROOM-R10",
+      "evidence": [
+        "delta_sigma_relay"
+      ]
+    },
+    {
+      "id": "delta_sigma_q13",
+      "prompt": "What sequence lowers the eclipse shutters?",
+      "answer": "SEQ-880",
+      "evidence": [
+        "delta_sigma_shutters"
+      ]
+    },
+    {
+      "id": "delta_sigma_q14",
+      "prompt": "What valve code is required before the intake gate can cycle?",
+      "answer": "VALVE-27",
+      "evidence": [
+        "delta_sigma_intake"
+      ]
+    },
+    {
+      "id": "delta_sigma_q15",
+      "prompt": "Which shelf held the archive seal before inspection?",
+      "answer": "SHELF-E6",
+      "evidence": [
+        "delta_sigma_intake"
+      ]
+    },
+    {
+      "id": "delta_sigma_q16",
+      "prompt": "What color seal had to be attached before the roof winch test?",
+      "answer": "SILVER",
+      "evidence": [
+        "delta_sigma_shutters"
+      ]
+    },
+    {
+      "id": "delta_sigma_q17",
+      "prompt": "What caravan code was stamped on the night convoy crate?",
+      "answer": "CRATE-95",
+      "evidence": [
+        "delta_sigma_convoy"
+      ]
+    },
+    {
+      "id": "delta_sigma_q18",
+      "prompt": "Which office kept the duplicate ledger?",
+      "answer": "DELTA-OFFICE",
+      "evidence": [
+        "delta_sigma_convoy"
+      ]
+    },
+    {
+      "id": "delta_sigma_q19",
+      "prompt": "What badge id was assigned to the dock sentinel?",
+      "answer": "BADGE-52",
+      "evidence": [
+        "delta_sigma_sentinel"
+      ]
+    },
+    {
+      "id": "delta_sigma_q20",
+      "prompt": "Which new name replaced Project River Glass?",
+      "answer": "River Glass Sigma",
+      "evidence": [
+        "delta_sigma_rename"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+MONOLITH_FILE: manual_monolith.c
+TEST_COMMAND: "$TEMPLE_PROMPT_DIR/test.sh" "$TEMPLE_OUTPUT_DIR"

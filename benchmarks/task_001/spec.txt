@@ -1,0 +1,10 @@
+Task 001: Split-then-build arithmetic CLI
+
+Requirements:
+- Produce a split C project with `include/app.h`, `src/app.c`, and `src/main.c`.
+- The compiled binary must print `5 9`.
+- Temple must validate the monolith before any split happens.
+
+Expected output:
+- A successful Temple run creates snapshot artifacts and exact split files.
+- A successful baseline run builds the same output from already-split source files.

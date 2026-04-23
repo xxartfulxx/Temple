@@ -1,0 +1,227 @@
+{
+  "id": "spire_alpha",
+  "title": "Spire Alpha Records",
+  "description": "Spire Alpha records with exact short answers and cross-document references.",
+  "documents": [
+    {
+      "id": "spire_alpha_charter",
+      "title": "Spire Alpha Charter",
+      "text": "# Charter Link\nSummary: The charter ties the agreement to its signing place.\nEntity: spire accord, Beacon Rise\nThe spire accord was signed at Beacon Rise after the storm season.\n\n# Codename Slip\nSummary: A separate slip stores the agreement codename.\nEntity: EMBER-111\nThe codename written on the separate slip was EMBER-111."
+    },
+    {
+      "id": "spire_alpha_protocol",
+      "title": "Spire Alpha Protocol",
+      "text": "# Protocol Draft\nSummary: The protocol keeps the agreement codename unchanged.\nEntity: Jora Venn, spire accord\nThe protocol drafted by Jora Venn keeps the spire accord codename unchanged.\n\n# Relay Note\nSummary: The relay note names the district for the spare relays.\nEntity: LATTICE-122, NORTH-SPIRE\nThe spare relays for LATTICE-122 were moved to NORTH-SPIRE."
+    },
+    {
+      "id": "spire_alpha_supplies",
+      "title": "Spire Alpha Supplies",
+      "text": "# Satchel Record\nSummary: The satchel record stores the herb code for the crossing.\nEntity: BLUE-SPIRE\nThe courier satchel packed for the crossing carried herb code BLUE-SPIRE.\n\n# Remedy Record\nSummary: The remedy kit repeats the same herb code.\nEntity: BLUE-SPIRE\nThe flood remedy kit repeated the same herb code BLUE-SPIRE."
+    },
+    {
+      "id": "spire_alpha_rename",
+      "title": "Spire Alpha Rename Slip",
+      "text": "# Rename Note\nSummary: The rename slip identifies the clerk behind the project rename.\nEntity: Sera Flint, Tower Thread Alpha\nThe clerk who changed Project Tower Thread to Tower Thread Alpha was Sera Flint.\n\n# Bell Line\nSummary: The bell line stores the dusk floodgate sequence.\nEntity: SEQ-481\nThe floodgate opens after dusk only with sequence SEQ-481."
+    },
+    {
+      "id": "spire_alpha_observance",
+      "title": "Spire Alpha Observance Ledger",
+      "text": "# Review Day\nSummary: The review day entry names the shared review day.\nEntity: DAY-NINE\nThe alignment review takes place on DAY-NINE.\n\n# Oil Appendix\nSummary: The appendix repeats the oil code shared by two kits.\nEntity: AMBER-OIL\nThe lamp crate and the storm kit both used AMBER-OIL."
+    },
+    {
+      "id": "spire_alpha_signal",
+      "title": "Spire Alpha Signal Brief",
+      "text": "# Brief Link\nSummary: The brief link names the first brief author.\nEntity: Sera Vonn, quiet-channel brief\nThe first quiet-channel brief was filed by Sera Vonn.\n\n# Alias Line\nSummary: The alias line stores the brief alias.\nEntity: SABLE-131\nThe alias assigned to that brief was SABLE-131."
+    },
+    {
+      "id": "spire_alpha_relay",
+      "title": "Spire Alpha Relay Patch",
+      "text": "# Patch Header\nSummary: The relay patch keeps the alias from the first brief.\nEntity: Sera Vonn, quiet-channel brief\nThe relay patch keeps the alias from Sera Vonn's first quiet-channel brief.\n\n# Crystal Shelf\nSummary: The shelf line names the crystal room.\nEntity: ROOM-K12\nThe spare relay crystal was stored in ROOM-K12."
+    },
+    {
+      "id": "spire_alpha_shutters",
+      "title": "Spire Alpha Shutter Record",
+      "text": "# Shutter Line\nSummary: The shutter line stores the eclipse shutter sequence.\nEntity: SEQ-737\nThe eclipse shutters lower only with sequence SEQ-737.\n\n# Audit Window\nSummary: The audit window stores the shared audit day and seal color.\nEntity: DAY-NINE, COPPER\nThe alignment audit begins on DAY-NINE. Inspectors attach the COPPER seal before the roof winch test."
+    },
+    {
+      "id": "spire_alpha_intake",
+      "title": "Spire Alpha Intake Vault",
+      "text": "# Valve Note\nSummary: The valve note stores the intake gate code.\nEntity: VALVE-55\nThe intake gate can cycle only after valve code VALVE-55 is entered.\n\n# Shelf Record\nSummary: The shelf record stores the archive seal shelf.\nEntity: SHELF-C2\nThe archive seal waited on SHELF-C2 before inspection."
+    },
+    {
+      "id": "spire_alpha_convoy",
+      "title": "Spire Alpha Convoy Register",
+      "text": "# Crate Stamp\nSummary: The crate stamp stores the night convoy code.\nEntity: CRATE-81\nThe night convoy crate was stamped with CRATE-81.\n\n# Ledger Office\nSummary: The ledger office line names the office keeping the duplicate ledger.\nEntity: SPIRE-OFFICE\nThe duplicate ledger was kept in SPIRE-OFFICE."
+    },
+    {
+      "id": "spire_alpha_sentinel",
+      "title": "Spire Alpha Sentinel Roll",
+      "text": "# Badge Roll\nSummary: The badge roll stores the dock sentinel identifier.\nEntity: BADGE-17\nThe dock sentinel was assigned badge id BADGE-17.\n\n# Crossmark\nSummary: The crossmark repeats the sentinel badge for patrol copies.\nEntity: BADGE-17\nPatrol copies repeated the same badge id BADGE-17."
+    }
+  ],
+  "questions": [
+    {
+      "id": "spire_alpha_q01",
+      "prompt": "What codename did Jora Venn keep from the spire accord signed at Beacon Rise?",
+      "answer": "EMBER-111",
+      "evidence": [
+        "spire_alpha_charter",
+        "spire_alpha_protocol"
+      ]
+    },
+    {
+      "id": "spire_alpha_q02",
+      "prompt": "Where was the spire accord signed?",
+      "answer": "Beacon Rise",
+      "evidence": [
+        "spire_alpha_charter"
+      ]
+    },
+    {
+      "id": "spire_alpha_q03",
+      "prompt": "Who kept the spire accord codename unchanged in the new protocol?",
+      "answer": "Jora Venn",
+      "evidence": [
+        "spire_alpha_protocol"
+      ]
+    },
+    {
+      "id": "spire_alpha_q04",
+      "prompt": "What district stores the spare relays for LATTICE-122?",
+      "answer": "NORTH-SPIRE",
+      "evidence": [
+        "spire_alpha_protocol"
+      ]
+    },
+    {
+      "id": "spire_alpha_q05",
+      "prompt": "What herb code appears in both the courier satchel and the flood remedy kit?",
+      "answer": "BLUE-SPIRE",
+      "evidence": [
+        "spire_alpha_supplies"
+      ]
+    },
+    {
+      "id": "spire_alpha_q06",
+      "prompt": "Who changed Project Tower Thread to Tower Thread Alpha?",
+      "answer": "Sera Flint",
+      "evidence": [
+        "spire_alpha_rename"
+      ]
+    },
+    {
+      "id": "spire_alpha_q07",
+      "prompt": "What sequence opens the floodgate after dusk?",
+      "answer": "SEQ-481",
+      "evidence": [
+        "spire_alpha_rename"
+      ]
+    },
+    {
+      "id": "spire_alpha_q08",
+      "prompt": "What day is shared by the alignment review and the alignment audit?",
+      "answer": "DAY-NINE",
+      "evidence": [
+        "spire_alpha_observance",
+        "spire_alpha_shutters"
+      ]
+    },
+    {
+      "id": "spire_alpha_q09",
+      "prompt": "What oil code is shared by the lamp crate and the storm kit?",
+      "answer": "AMBER-OIL",
+      "evidence": [
+        "spire_alpha_observance"
+      ]
+    },
+    {
+      "id": "spire_alpha_q10",
+      "prompt": "Who filed the first quiet-channel brief?",
+      "answer": "Sera Vonn",
+      "evidence": [
+        "spire_alpha_signal"
+      ]
+    },
+    {
+      "id": "spire_alpha_q11",
+      "prompt": "What alias did the relay patch keep from Sera Vonn's first quiet-channel brief?",
+      "answer": "SABLE-131",
+      "evidence": [
+        "spire_alpha_signal",
+        "spire_alpha_relay"
+      ]
+    },
+    {
+      "id": "spire_alpha_q12",
+      "prompt": "What room stored the spare relay crystal?",
+      "answer": "ROOM-K12",
+      "evidence": [
+        "spire_alpha_relay"
+      ]
+    },
+    {
+      "id": "spire_alpha_q13",
+      "prompt": "What sequence lowers the eclipse shutters?",
+      "answer": "SEQ-737",
+      "evidence": [
+        "spire_alpha_shutters"
+      ]
+    },
+    {
+      "id": "spire_alpha_q14",
+      "prompt": "What valve code is required before the intake gate can cycle?",
+      "answer": "VALVE-55",
+      "evidence": [
+        "spire_alpha_intake"
+      ]
+    },
+    {
+      "id": "spire_alpha_q15",
+      "prompt": "Which shelf held the archive seal before inspection?",
+      "answer": "SHELF-C2",
+      "evidence": [
+        "spire_alpha_intake"
+      ]
+    },
+    {
+      "id": "spire_alpha_q16",
+      "prompt": "What color seal had to be attached before the roof winch test?",
+      "answer": "COPPER",
+      "evidence": [
+        "spire_alpha_shutters"
+      ]
+    },
+    {
+      "id": "spire_alpha_q17",
+      "prompt": "What caravan code was stamped on the night convoy crate?",
+      "answer": "CRATE-81",
+      "evidence": [
+        "spire_alpha_convoy"
+      ]
+    },
+    {
+      "id": "spire_alpha_q18",
+      "prompt": "Which office kept the duplicate ledger?",
+      "answer": "SPIRE-OFFICE",
+      "evidence": [
+        "spire_alpha_convoy"
+      ]
+    },
+    {
+      "id": "spire_alpha_q19",
+      "prompt": "What badge id was assigned to the dock sentinel?",
+      "answer": "BADGE-17",
+      "evidence": [
+        "spire_alpha_sentinel"
+      ]
+    },
+    {
+      "id": "spire_alpha_q20",
+      "prompt": "Which new name replaced Project Tower Thread?",
+      "answer": "Tower Thread Alpha",
+      "evidence": [
+        "spire_alpha_rename"
+      ]
+    }
+  ]
+}

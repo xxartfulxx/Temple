@@ -1,0 +1,227 @@
+{
+  "id": "foundry_gamma",
+  "title": "Foundry Gamma Records",
+  "description": "Foundry Gamma records with exact short answers and cross-document references.",
+  "documents": [
+    {
+      "id": "foundry_gamma_charter",
+      "title": "Foundry Gamma Charter",
+      "text": "# Charter Link\nSummary: The charter ties the agreement to its signing place.\nEntity: foundry pact, Ash Wharf\nThe foundry pact was signed at Ash Wharf after the storm season.\n\n# Codename Slip\nSummary: A separate slip stores the agreement codename.\nEntity: CINDER-43\nThe codename written on the separate slip was CINDER-43."
+    },
+    {
+      "id": "foundry_gamma_protocol",
+      "title": "Foundry Gamma Protocol",
+      "text": "# Protocol Draft\nSummary: The protocol keeps the agreement codename unchanged.\nEntity: Rhea Flint, foundry pact\nThe protocol drafted by Rhea Flint keeps the foundry pact codename unchanged.\n\n# Relay Note\nSummary: The relay note names the district for the spare relays.\nEntity: ANVIL-54, IRON-FOUNDRY\nThe spare relays for ANVIL-54 were moved to IRON-FOUNDRY."
+    },
+    {
+      "id": "foundry_gamma_supplies",
+      "title": "Foundry Gamma Supplies",
+      "text": "# Satchel Record\nSummary: The satchel record stores the herb code for the crossing.\nEntity: RED-FOUNDRY\nThe courier satchel packed for the crossing carried herb code RED-FOUNDRY.\n\n# Remedy Record\nSummary: The remedy kit repeats the same herb code.\nEntity: RED-FOUNDRY\nThe flood remedy kit repeated the same herb code RED-FOUNDRY."
+    },
+    {
+      "id": "foundry_gamma_rename",
+      "title": "Foundry Gamma Rename Slip",
+      "text": "# Rename Note\nSummary: The rename slip identifies the clerk behind the project rename.\nEntity: Pavel Dorn, Molten Gate Gamma\nThe clerk who changed Project Molten Gate to Molten Gate Gamma was Pavel Dorn.\n\n# Bell Line\nSummary: The bell line stores the dusk floodgate sequence.\nEntity: SEQ-244\nThe floodgate opens after dusk only with sequence SEQ-244."
+    },
+    {
+      "id": "foundry_gamma_observance",
+      "title": "Foundry Gamma Observance Ledger",
+      "text": "# Review Day\nSummary: The review day entry names the shared review day.\nEntity: DAY-THREE\nThe alignment review takes place on DAY-THREE.\n\n# Oil Appendix\nSummary: The appendix repeats the oil code shared by two kits.\nEntity: EMBER-OIL\nThe lamp crate and the storm kit both used EMBER-OIL."
+    },
+    {
+      "id": "foundry_gamma_signal",
+      "title": "Foundry Gamma Signal Brief",
+      "text": "# Brief Link\nSummary: The brief link names the first brief author.\nEntity: Jalen Pyre, smoke-channel brief\nThe first smoke-channel brief was filed by Jalen Pyre.\n\n# Alias Line\nSummary: The alias line stores the brief alias.\nEntity: FORGE-63\nThe alias assigned to that brief was FORGE-63."
+    },
+    {
+      "id": "foundry_gamma_relay",
+      "title": "Foundry Gamma Relay Patch",
+      "text": "# Patch Header\nSummary: The relay patch keeps the alias from the first brief.\nEntity: Jalen Pyre, smoke-channel brief\nThe relay patch keeps the alias from Jalen Pyre's first smoke-channel brief.\n\n# Crystal Shelf\nSummary: The shelf line names the crystal room.\nEntity: ROOM-F5\nThe spare relay crystal was stored in ROOM-F5."
+    },
+    {
+      "id": "foundry_gamma_shutters",
+      "title": "Foundry Gamma Shutter Record",
+      "text": "# Shutter Line\nSummary: The shutter line stores the eclipse shutter sequence.\nEntity: SEQ-616\nThe eclipse shutters lower only with sequence SEQ-616.\n\n# Audit Window\nSummary: The audit window stores the shared audit day and seal color.\nEntity: DAY-THREE, IRON\nThe alignment audit begins on DAY-THREE. Inspectors attach the IRON seal before the roof winch test."
+    },
+    {
+      "id": "foundry_gamma_intake",
+      "title": "Foundry Gamma Intake Vault",
+      "text": "# Valve Note\nSummary: The valve note stores the intake gate code.\nEntity: VALVE-63\nThe intake gate can cycle only after valve code VALVE-63 is entered.\n\n# Shelf Record\nSummary: The shelf record stores the archive seal shelf.\nEntity: SHELF-D4\nThe archive seal waited on SHELF-D4 before inspection."
+    },
+    {
+      "id": "foundry_gamma_convoy",
+      "title": "Foundry Gamma Convoy Register",
+      "text": "# Crate Stamp\nSummary: The crate stamp stores the night convoy code.\nEntity: CRATE-64\nThe night convoy crate was stamped with CRATE-64.\n\n# Ledger Office\nSummary: The ledger office line names the office keeping the duplicate ledger.\nEntity: HEAT-OFFICE\nThe duplicate ledger was kept in HEAT-OFFICE."
+    },
+    {
+      "id": "foundry_gamma_sentinel",
+      "title": "Foundry Gamma Sentinel Roll",
+      "text": "# Badge Roll\nSummary: The badge roll stores the dock sentinel identifier.\nEntity: BADGE-31\nThe dock sentinel was assigned badge id BADGE-31.\n\n# Crossmark\nSummary: The crossmark repeats the sentinel badge for patrol copies.\nEntity: BADGE-31\nPatrol copies repeated the same badge id BADGE-31."
+    }
+  ],
+  "questions": [
+    {
+      "id": "foundry_gamma_q01",
+      "prompt": "What codename did Rhea Flint keep from the foundry pact signed at Ash Wharf?",
+      "answer": "CINDER-43",
+      "evidence": [
+        "foundry_gamma_charter",
+        "foundry_gamma_protocol"
+      ]
+    },
+    {
+      "id": "foundry_gamma_q02",
+      "prompt": "Where was the foundry pact signed?",
+      "answer": "Ash Wharf",
+      "evidence": [
+        "foundry_gamma_charter"
+      ]
+    },
+    {
+      "id": "foundry_gamma_q03",
+      "prompt": "Who kept the foundry pact codename unchanged in the new protocol?",
+      "answer": "Rhea Flint",
+      "evidence": [
+        "foundry_gamma_protocol"
+      ]
+    },
+    {
+      "id": "foundry_gamma_q04",
+      "prompt": "What district stores the spare relays for ANVIL-54?",
+      "answer": "IRON-FOUNDRY",
+      "evidence": [
+        "foundry_gamma_protocol"
+      ]
+    },
+    {
+      "id": "foundry_gamma_q05",
+      "prompt": "What herb code appears in both the courier satchel and the flood remedy kit?",
+      "answer": "RED-FOUNDRY",
+      "evidence": [
+        "foundry_gamma_supplies"
+      ]
+    },
+    {
+      "id": "foundry_gamma_q06",
+      "prompt": "Who changed Project Molten Gate to Molten Gate Gamma?",
+      "answer": "Pavel Dorn",
+      "evidence": [
+        "foundry_gamma_rename"
+      ]
+    },
+    {
+      "id": "foundry_gamma_q07",
+      "prompt": "What sequence opens the floodgate after dusk?",
+      "answer": "SEQ-244",
+      "evidence": [
+        "foundry_gamma_rename"
+      ]
+    },
+    {
+      "id": "foundry_gamma_q08",
+      "prompt": "What day is shared by the alignment review and the alignment audit?",
+      "answer": "DAY-THREE",
+      "evidence": [
+        "foundry_gamma_observance",
+        "foundry_gamma_shutters"
+      ]
+    },
+    {
+      "id": "foundry_gamma_q09",
+      "prompt": "What oil code is shared by the lamp crate and the storm kit?",
+      "answer": "EMBER-OIL",
+      "evidence": [
+        "foundry_gamma_observance"
+      ]
+    },
+    {
+      "id": "foundry_gamma_q10",
+      "prompt": "Who filed the first smoke-channel brief?",
+      "answer": "Jalen Pyre",
+      "evidence": [
+        "foundry_gamma_signal"
+      ]
+    },
+    {
+      "id": "foundry_gamma_q11",
+      "prompt": "What alias did the relay patch keep from Jalen Pyre's first smoke-channel brief?",
+      "answer": "FORGE-63",
+      "evidence": [
+        "foundry_gamma_signal",
+        "foundry_gamma_relay"
+      ]
+    },
+    {
+      "id": "foundry_gamma_q12",
+      "prompt": "What room stored the spare relay crystal?",
+      "answer": "ROOM-F5",
+      "evidence": [
+        "foundry_gamma_relay"
+      ]
+    },
+    {
+      "id": "foundry_gamma_q13",
+      "prompt": "What sequence lowers the eclipse shutters?",
+      "answer": "SEQ-616",
+      "evidence": [
+        "foundry_gamma_shutters"
+      ]
+    },
+    {
+      "id": "foundry_gamma_q14",
+      "prompt": "What valve code is required before the intake gate can cycle?",
+      "answer": "VALVE-63",
+      "evidence": [
+        "foundry_gamma_intake"
+      ]
+    },
+    {
+      "id": "foundry_gamma_q15",
+      "prompt": "Which shelf held the archive seal before inspection?",
+      "answer": "SHELF-D4",
+      "evidence": [
+        "foundry_gamma_intake"
+      ]
+    },
+    {
+      "id": "foundry_gamma_q16",
+      "prompt": "What color seal had to be attached before the roof winch test?",
+      "answer": "IRON",
+      "evidence": [
+        "foundry_gamma_shutters"
+      ]
+    },
+    {
+      "id": "foundry_gamma_q17",
+      "prompt": "What caravan code was stamped on the night convoy crate?",
+      "answer": "CRATE-64",
+      "evidence": [
+        "foundry_gamma_convoy"
+      ]
+    },
+    {
+      "id": "foundry_gamma_q18",
+      "prompt": "Which office kept the duplicate ledger?",
+      "answer": "HEAT-OFFICE",
+      "evidence": [
+        "foundry_gamma_convoy"
+      ]
+    },
+    {
+      "id": "foundry_gamma_q19",
+      "prompt": "What badge id was assigned to the dock sentinel?",
+      "answer": "BADGE-31",
+      "evidence": [
+        "foundry_gamma_sentinel"
+      ]
+    },
+    {
+      "id": "foundry_gamma_q20",
+      "prompt": "Which new name replaced Project Molten Gate?",
+      "answer": "Molten Gate Gamma",
+      "evidence": [
+        "foundry_gamma_rename"
+      ]
+    }
+  ]
+}

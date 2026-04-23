@@ -1,0 +1,227 @@
+{
+  "id": "summit_gamma",
+  "title": "Summit Gamma Records",
+  "description": "Summit Gamma records with exact short answers and cross-document references.",
+  "documents": [
+    {
+      "id": "summit_gamma_charter",
+      "title": "Summit Gamma Charter",
+      "text": "# Charter Link\nSummary: The charter ties the agreement to its signing place.\nEntity: summit pact, Helm Ridge\nThe summit pact was signed at Helm Ridge after the storm season.\n\n# Codename Slip\nSummary: A separate slip stores the agreement codename.\nEntity: CINDER-103\nThe codename written on the separate slip was CINDER-103."
+    },
+    {
+      "id": "summit_gamma_protocol",
+      "title": "Summit Gamma Protocol",
+      "text": "# Protocol Draft\nSummary: The protocol keeps the agreement codename unchanged.\nEntity: Cira Holt, summit pact\nThe protocol drafted by Cira Holt keeps the summit pact codename unchanged.\n\n# Relay Note\nSummary: The relay note names the district for the spare relays.\nEntity: ANVIL-114, IRON-SUMMIT\nThe spare relays for ANVIL-114 were moved to IRON-SUMMIT."
+    },
+    {
+      "id": "summit_gamma_supplies",
+      "title": "Summit Gamma Supplies",
+      "text": "# Satchel Record\nSummary: The satchel record stores the herb code for the crossing.\nEntity: RED-SUMMIT\nThe courier satchel packed for the crossing carried herb code RED-SUMMIT.\n\n# Remedy Record\nSummary: The remedy kit repeats the same herb code.\nEntity: RED-SUMMIT\nThe flood remedy kit repeated the same herb code RED-SUMMIT."
+    },
+    {
+      "id": "summit_gamma_rename",
+      "title": "Summit Gamma Rename Slip",
+      "text": "# Rename Note\nSummary: The rename slip identifies the clerk behind the project rename.\nEntity: Pavel Reed, Snow Market Gamma\nThe clerk who changed Project Snow Market to Snow Market Gamma was Pavel Reed.\n\n# Bell Line\nSummary: The bell line stores the dusk floodgate sequence.\nEntity: SEQ-466\nThe floodgate opens after dusk only with sequence SEQ-466."
+    },
+    {
+      "id": "summit_gamma_observance",
+      "title": "Summit Gamma Observance Ledger",
+      "text": "# Review Day\nSummary: The review day entry names the shared review day.\nEntity: DAY-THREE\nThe alignment review takes place on DAY-THREE.\n\n# Oil Appendix\nSummary: The appendix repeats the oil code shared by two kits.\nEntity: EMBER-OIL\nThe lamp crate and the storm kit both used EMBER-OIL."
+    },
+    {
+      "id": "summit_gamma_signal",
+      "title": "Summit Gamma Signal Brief",
+      "text": "# Brief Link\nSummary: The brief link names the first brief author.\nEntity: Jalen Pyre, smoke-channel brief\nThe first smoke-channel brief was filed by Jalen Pyre.\n\n# Alias Line\nSummary: The alias line stores the brief alias.\nEntity: FORGE-123\nThe alias assigned to that brief was FORGE-123."
+    },
+    {
+      "id": "summit_gamma_relay",
+      "title": "Summit Gamma Relay Patch",
+      "text": "# Patch Header\nSummary: The relay patch keeps the alias from the first brief.\nEntity: Jalen Pyre, smoke-channel brief\nThe relay patch keeps the alias from Jalen Pyre's first smoke-channel brief.\n\n# Crystal Shelf\nSummary: The shelf line names the crystal room.\nEntity: ROOM-F11\nThe spare relay crystal was stored in ROOM-F11."
+    },
+    {
+      "id": "summit_gamma_shutters",
+      "title": "Summit Gamma Shutter Record",
+      "text": "# Shutter Line\nSummary: The shutter line stores the eclipse shutter sequence.\nEntity: SEQ-616\nThe eclipse shutters lower only with sequence SEQ-616.\n\n# Audit Window\nSummary: The audit window stores the shared audit day and seal color.\nEntity: DAY-THREE, IRON\nThe alignment audit begins on DAY-THREE. Inspectors attach the IRON seal before the roof winch test."
+    },
+    {
+      "id": "summit_gamma_intake",
+      "title": "Summit Gamma Intake Vault",
+      "text": "# Valve Note\nSummary: The valve note stores the intake gate code.\nEntity: VALVE-63\nThe intake gate can cycle only after valve code VALVE-63 is entered.\n\n# Shelf Record\nSummary: The shelf record stores the archive seal shelf.\nEntity: SHELF-D4\nThe archive seal waited on SHELF-D4 before inspection."
+    },
+    {
+      "id": "summit_gamma_convoy",
+      "title": "Summit Gamma Convoy Register",
+      "text": "# Crate Stamp\nSummary: The crate stamp stores the night convoy code.\nEntity: CRATE-64\nThe night convoy crate was stamped with CRATE-64.\n\n# Ledger Office\nSummary: The ledger office line names the office keeping the duplicate ledger.\nEntity: RIDGE-OFFICE\nThe duplicate ledger was kept in RIDGE-OFFICE."
+    },
+    {
+      "id": "summit_gamma_sentinel",
+      "title": "Summit Gamma Sentinel Roll",
+      "text": "# Badge Roll\nSummary: The badge roll stores the dock sentinel identifier.\nEntity: BADGE-31\nThe dock sentinel was assigned badge id BADGE-31.\n\n# Crossmark\nSummary: The crossmark repeats the sentinel badge for patrol copies.\nEntity: BADGE-31\nPatrol copies repeated the same badge id BADGE-31."
+    }
+  ],
+  "questions": [
+    {
+      "id": "summit_gamma_q01",
+      "prompt": "What codename did Cira Holt keep from the summit pact signed at Helm Ridge?",
+      "answer": "CINDER-103",
+      "evidence": [
+        "summit_gamma_charter",
+        "summit_gamma_protocol"
+      ]
+    },
+    {
+      "id": "summit_gamma_q02",
+      "prompt": "Where was the summit pact signed?",
+      "answer": "Helm Ridge",
+      "evidence": [
+        "summit_gamma_charter"
+      ]
+    },
+    {
+      "id": "summit_gamma_q03",
+      "prompt": "Who kept the summit pact codename unchanged in the new protocol?",
+      "answer": "Cira Holt",
+      "evidence": [
+        "summit_gamma_protocol"
+      ]
+    },
+    {
+      "id": "summit_gamma_q04",
+      "prompt": "What district stores the spare relays for ANVIL-114?",
+      "answer": "IRON-SUMMIT",
+      "evidence": [
+        "summit_gamma_protocol"
+      ]
+    },
+    {
+      "id": "summit_gamma_q05",
+      "prompt": "What herb code appears in both the courier satchel and the flood remedy kit?",
+      "answer": "RED-SUMMIT",
+      "evidence": [
+        "summit_gamma_supplies"
+      ]
+    },
+    {
+      "id": "summit_gamma_q06",
+      "prompt": "Who changed Project Snow Market to Snow Market Gamma?",
+      "answer": "Pavel Reed",
+      "evidence": [
+        "summit_gamma_rename"
+      ]
+    },
+    {
+      "id": "summit_gamma_q07",
+      "prompt": "What sequence opens the floodgate after dusk?",
+      "answer": "SEQ-466",
+      "evidence": [
+        "summit_gamma_rename"
+      ]
+    },
+    {
+      "id": "summit_gamma_q08",
+      "prompt": "What day is shared by the alignment review and the alignment audit?",
+      "answer": "DAY-THREE",
+      "evidence": [
+        "summit_gamma_observance",
+        "summit_gamma_shutters"
+      ]
+    },
+    {
+      "id": "summit_gamma_q09",
+      "prompt": "What oil code is shared by the lamp crate and the storm kit?",
+      "answer": "EMBER-OIL",
+      "evidence": [
+        "summit_gamma_observance"
+      ]
+    },
+    {
+      "id": "summit_gamma_q10",
+      "prompt": "Who filed the first smoke-channel brief?",
+      "answer": "Jalen Pyre",
+      "evidence": [
+        "summit_gamma_signal"
+      ]
+    },
+    {
+      "id": "summit_gamma_q11",
+      "prompt": "What alias did the relay patch keep from Jalen Pyre's first smoke-channel brief?",
+      "answer": "FORGE-123",
+      "evidence": [
+        "summit_gamma_signal",
+        "summit_gamma_relay"
+      ]
+    },
+    {
+      "id": "summit_gamma_q12",
+      "prompt": "What room stored the spare relay crystal?",
+      "answer": "ROOM-F11",
+      "evidence": [
+        "summit_gamma_relay"
+      ]
+    },
+    {
+      "id": "summit_gamma_q13",
+      "prompt": "What sequence lowers the eclipse shutters?",
+      "answer": "SEQ-616",
+      "evidence": [
+        "summit_gamma_shutters"
+      ]
+    },
+    {
+      "id": "summit_gamma_q14",
+      "prompt": "What valve code is required before the intake gate can cycle?",
+      "answer": "VALVE-63",
+      "evidence": [
+        "summit_gamma_intake"
+      ]
+    },
+    {
+      "id": "summit_gamma_q15",
+      "prompt": "Which shelf held the archive seal before inspection?",
+      "answer": "SHELF-D4",
+      "evidence": [
+        "summit_gamma_intake"
+      ]
+    },
+    {
+      "id": "summit_gamma_q16",
+      "prompt": "What color seal had to be attached before the roof winch test?",
+      "answer": "IRON",
+      "evidence": [
+        "summit_gamma_shutters"
+      ]
+    },
+    {
+      "id": "summit_gamma_q17",
+      "prompt": "What caravan code was stamped on the night convoy crate?",
+      "answer": "CRATE-64",
+      "evidence": [
+        "summit_gamma_convoy"
+      ]
+    },
+    {
+      "id": "summit_gamma_q18",
+      "prompt": "Which office kept the duplicate ledger?",
+      "answer": "RIDGE-OFFICE",
+      "evidence": [
+        "summit_gamma_convoy"
+      ]
+    },
+    {
+      "id": "summit_gamma_q19",
+      "prompt": "What badge id was assigned to the dock sentinel?",
+      "answer": "BADGE-31",
+      "evidence": [
+        "summit_gamma_sentinel"
+      ]
+    },
+    {
+      "id": "summit_gamma_q20",
+      "prompt": "Which new name replaced Project Snow Market?",
+      "answer": "Snow Market Gamma",
+      "evidence": [
+        "summit_gamma_rename"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Temple task file
+TITLE: System Summary
+INPUT: .
+QUERY: runner runtime shell task file monolith validate output
+PROMPT: Summarize what this system does, how tasks run through it, and where the runner logic lives.

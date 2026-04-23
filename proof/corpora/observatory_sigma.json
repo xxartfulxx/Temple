@@ -1,0 +1,227 @@
+{
+  "id": "observatory_sigma",
+  "title": "Observatory Sigma Records",
+  "description": "Observatory Sigma records with exact short answers and cross-document references.",
+  "documents": [
+    {
+      "id": "observatory_sigma_charter",
+      "title": "Observatory Sigma Charter",
+      "text": "# Charter Link\nSummary: The charter ties the agreement to its signing place.\nEntity: observatory treaty, Morrow Crest\nThe observatory treaty was signed at Morrow Crest after the storm season.\n\n# Codename Slip\nSummary: A separate slip stores the agreement codename.\nEntity: TRACK-35\nThe codename written on the separate slip was TRACK-35."
+    },
+    {
+      "id": "observatory_sigma_protocol",
+      "title": "Observatory Sigma Protocol",
+      "text": "# Protocol Draft\nSummary: The protocol keeps the agreement codename unchanged.\nEntity: Oren Vale, observatory treaty\nThe protocol drafted by Oren Vale keeps the observatory treaty codename unchanged.\n\n# Relay Note\nSummary: The relay note names the district for the spare relays.\nEntity: RAIL-46, WEST-OBSERVATORY\nThe spare relays for RAIL-46 were moved to WEST-OBSERVATORY."
+    },
+    {
+      "id": "observatory_sigma_supplies",
+      "title": "Observatory Sigma Supplies",
+      "text": "# Satchel Record\nSummary: The satchel record stores the herb code for the crossing.\nEntity: FROST-OBSERVATORY\nThe courier satchel packed for the crossing carried herb code FROST-OBSERVATORY.\n\n# Remedy Record\nSummary: The remedy kit repeats the same herb code.\nEntity: FROST-OBSERVATORY\nThe flood remedy kit repeated the same herb code FROST-OBSERVATORY."
+    },
+    {
+      "id": "observatory_sigma_rename",
+      "title": "Observatory Sigma Rename Slip",
+      "text": "# Rename Note\nSummary: The rename slip identifies the clerk behind the project rename.\nEntity: Toma Reef, Starfall Sigma\nThe clerk who changed Project Starfall to Starfall Sigma was Toma Reef.\n\n# Bell Line\nSummary: The bell line stores the dusk floodgate sequence.\nEntity: SEQ-229\nThe floodgate opens after dusk only with sequence SEQ-229."
+    },
+    {
+      "id": "observatory_sigma_observance",
+      "title": "Observatory Sigma Observance Ledger",
+      "text": "# Review Day\nSummary: The review day entry names the shared review day.\nEntity: DAY-SEVEN\nThe alignment review takes place on DAY-SEVEN.\n\n# Oil Appendix\nSummary: The appendix repeats the oil code shared by two kits.\nEntity: CINDER-OIL\nThe lamp crate and the storm kit both used CINDER-OIL."
+    },
+    {
+      "id": "observatory_sigma_signal",
+      "title": "Observatory Sigma Signal Brief",
+      "text": "# Brief Link\nSummary: The brief link names the first brief author.\nEntity: Rina Holt, switch-channel brief\nThe first switch-channel brief was filed by Rina Holt.\n\n# Alias Line\nSummary: The alias line stores the brief alias.\nEntity: TRACKER-55\nThe alias assigned to that brief was TRACKER-55."
+    },
+    {
+      "id": "observatory_sigma_relay",
+      "title": "Observatory Sigma Relay Patch",
+      "text": "# Patch Header\nSummary: The relay patch keeps the alias from the first brief.\nEntity: Rina Holt, switch-channel brief\nThe relay patch keeps the alias from Rina Holt's first switch-channel brief.\n\n# Crystal Shelf\nSummary: The shelf line names the crystal room.\nEntity: ROOM-R4\nThe spare relay crystal was stored in ROOM-R4."
+    },
+    {
+      "id": "observatory_sigma_shutters",
+      "title": "Observatory Sigma Shutter Record",
+      "text": "# Shutter Line\nSummary: The shutter line stores the eclipse shutter sequence.\nEntity: SEQ-880\nThe eclipse shutters lower only with sequence SEQ-880.\n\n# Audit Window\nSummary: The audit window stores the shared audit day and seal color.\nEntity: DAY-SEVEN, SILVER\nThe alignment audit begins on DAY-SEVEN. Inspectors attach the SILVER seal before the roof winch test."
+    },
+    {
+      "id": "observatory_sigma_intake",
+      "title": "Observatory Sigma Intake Vault",
+      "text": "# Valve Note\nSummary: The valve note stores the intake gate code.\nEntity: VALVE-27\nThe intake gate can cycle only after valve code VALVE-27 is entered.\n\n# Shelf Record\nSummary: The shelf record stores the archive seal shelf.\nEntity: SHELF-E6\nThe archive seal waited on SHELF-E6 before inspection."
+    },
+    {
+      "id": "observatory_sigma_convoy",
+      "title": "Observatory Sigma Convoy Register",
+      "text": "# Crate Stamp\nSummary: The crate stamp stores the night convoy code.\nEntity: CRATE-95\nThe night convoy crate was stamped with CRATE-95.\n\n# Ledger Office\nSummary: The ledger office line names the office keeping the duplicate ledger.\nEntity: SKY-OFFICE\nThe duplicate ledger was kept in SKY-OFFICE."
+    },
+    {
+      "id": "observatory_sigma_sentinel",
+      "title": "Observatory Sigma Sentinel Roll",
+      "text": "# Badge Roll\nSummary: The badge roll stores the dock sentinel identifier.\nEntity: BADGE-52\nThe dock sentinel was assigned badge id BADGE-52.\n\n# Crossmark\nSummary: The crossmark repeats the sentinel badge for patrol copies.\nEntity: BADGE-52\nPatrol copies repeated the same badge id BADGE-52."
+    }
+  ],
+  "questions": [
+    {
+      "id": "observatory_sigma_q01",
+      "prompt": "What codename did Oren Vale keep from the observatory treaty signed at Morrow Crest?",
+      "answer": "TRACK-35",
+      "evidence": [
+        "observatory_sigma_charter",
+        "observatory_sigma_protocol"
+      ]
+    },
+    {
+      "id": "observatory_sigma_q02",
+      "prompt": "Where was the observatory treaty signed?",
+      "answer": "Morrow Crest",
+      "evidence": [
+        "observatory_sigma_charter"
+      ]
+    },
+    {
+      "id": "observatory_sigma_q03",
+      "prompt": "Who kept the observatory treaty codename unchanged in the new protocol?",
+      "answer": "Oren Vale",
+      "evidence": [
+        "observatory_sigma_protocol"
+      ]
+    },
+    {
+      "id": "observatory_sigma_q04",
+      "prompt": "What district stores the spare relays for RAIL-46?",
+      "answer": "WEST-OBSERVATORY",
+      "evidence": [
+        "observatory_sigma_protocol"
+      ]
+    },
+    {
+      "id": "observatory_sigma_q05",
+      "prompt": "What herb code appears in both the courier satchel and the flood remedy kit?",
+      "answer": "FROST-OBSERVATORY",
+      "evidence": [
+        "observatory_sigma_supplies"
+      ]
+    },
+    {
+      "id": "observatory_sigma_q06",
+      "prompt": "Who changed Project Starfall to Starfall Sigma?",
+      "answer": "Toma Reef",
+      "evidence": [
+        "observatory_sigma_rename"
+      ]
+    },
+    {
+      "id": "observatory_sigma_q07",
+      "prompt": "What sequence opens the floodgate after dusk?",
+      "answer": "SEQ-229",
+      "evidence": [
+        "observatory_sigma_rename"
+      ]
+    },
+    {
+      "id": "observatory_sigma_q08",
+      "prompt": "What day is shared by the alignment review and the alignment audit?",
+      "answer": "DAY-SEVEN",
+      "evidence": [
+        "observatory_sigma_observance",
+        "observatory_sigma_shutters"
+      ]
+    },
+    {
+      "id": "observatory_sigma_q09",
+      "prompt": "What oil code is shared by the lamp crate and the storm kit?",
+      "answer": "CINDER-OIL",
+      "evidence": [
+        "observatory_sigma_observance"
+      ]
+    },
+    {
+      "id": "observatory_sigma_q10",
+      "prompt": "Who filed the first switch-channel brief?",
+      "answer": "Rina Holt",
+      "evidence": [
+        "observatory_sigma_signal"
+      ]
+    },
+    {
+      "id": "observatory_sigma_q11",
+      "prompt": "What alias did the relay patch keep from Rina Holt's first switch-channel brief?",
+      "answer": "TRACKER-55",
+      "evidence": [
+        "observatory_sigma_signal",
+        "observatory_sigma_relay"
+      ]
+    },
+    {
+      "id": "observatory_sigma_q12",
+      "prompt": "What room stored the spare relay crystal?",
+      "answer": "ROOM-R4",
+      "evidence": [
+        "observatory_sigma_relay"
+      ]
+    },
+    {
+      "id": "observatory_sigma_q13",
+      "prompt": "What sequence lowers the eclipse shutters?",
+      "answer": "SEQ-880",
+      "evidence": [
+        "observatory_sigma_shutters"
+      ]
+    },
+    {
+      "id": "observatory_sigma_q14",
+      "prompt": "What valve code is required before the intake gate can cycle?",
+      "answer": "VALVE-27",
+      "evidence": [
+        "observatory_sigma_intake"
+      ]
+    },
+    {
+      "id": "observatory_sigma_q15",
+      "prompt": "Which shelf held the archive seal before inspection?",
+      "answer": "SHELF-E6",
+      "evidence": [
+        "observatory_sigma_intake"
+      ]
+    },
+    {
+      "id": "observatory_sigma_q16",
+      "prompt": "What color seal had to be attached before the roof winch test?",
+      "answer": "SILVER",
+      "evidence": [
+        "observatory_sigma_shutters"
+      ]
+    },
+    {
+      "id": "observatory_sigma_q17",
+      "prompt": "What caravan code was stamped on the night convoy crate?",
+      "answer": "CRATE-95",
+      "evidence": [
+        "observatory_sigma_convoy"
+      ]
+    },
+    {
+      "id": "observatory_sigma_q18",
+      "prompt": "Which office kept the duplicate ledger?",
+      "answer": "SKY-OFFICE",
+      "evidence": [
+        "observatory_sigma_convoy"
+      ]
+    },
+    {
+      "id": "observatory_sigma_q19",
+      "prompt": "What badge id was assigned to the dock sentinel?",
+      "answer": "BADGE-52",
+      "evidence": [
+        "observatory_sigma_sentinel"
+      ]
+    },
+    {
+      "id": "observatory_sigma_q20",
+      "prompt": "Which new name replaced Project Starfall?",
+      "answer": "Starfall Sigma",
+      "evidence": [
+        "observatory_sigma_rename"
+      ]
+    }
+  ]
+}
