@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
+import argparse
 import json
 from pathlib import Path
+from typing import Iterable, List, Sequence
 
 
 DOC_TEMPLATES = [
@@ -185,11 +187,23 @@ VARIANTS = [
 ]
 
 
-def build_corpora():
+DEFAULT_SAMPLE_CORPUS_IDS = (
+    "harbor_alpha",
+    "observatory_beta",
+)
+
+
+def build_corpora(
+    themes: Sequence[tuple[str, ...]] | None = None,
+    variants: Sequence[tuple[str, ...]] | None = None,
+) -> List[dict]:
     corpora = []
-    for theme_index, theme in enumerate(THEMES):
+    active_themes = themes if themes is not None else THEMES
+    active_variants = variants if variants is not None else VARIANTS
+
+    for theme_index, theme in enumerate(active_themes):
         theme_slug, title_prefix, place, keeper, old_project, rename_clerk, ledger_office = theme
-        for variant_index, variant in enumerate(VARIANTS):
+        for variant_index, variant in enumerate(active_variants):
             (
                 variant_slug,
                 variant_label,
@@ -249,6 +263,24 @@ def build_corpora():
     return corpora
 
 
+def build_payloads(
+    themes: Sequence[tuple[str, ...]] | None = None,
+    variants: Sequence[tuple[str, ...]] | None = None,
+) -> List[dict]:
+    payloads = []
+    for corpus in build_corpora(themes=themes, variants=variants):
+        payloads.append(
+            {
+                "id": corpus["corpus_id"],
+                "title": corpus["title"],
+                "description": corpus["description"],
+                "documents": render_documents(corpus),
+                "questions": render_questions(corpus),
+            }
+        )
+    return payloads
+
+
 def render_documents(corpus):
     documents = []
     for doc_id_template, title_template, text_template in DOC_TEMPLATES:
@@ -276,23 +308,79 @@ def render_questions(corpus):
     return questions
 
 
-def main():
-    output_dir = Path(__file__).resolve().parent / "corpora"
+def parse_corpus_ids(values: Iterable[str]) -> List[str]:
+    corpus_ids: List[str] = []
+    for value in values:
+        corpus_ids.extend(item.strip() for item in value.split(",") if item.strip())
+    return corpus_ids
+
+
+def select_payloads(payloads: Sequence[dict], corpus_ids: Sequence[str]) -> List[dict]:
+    if not corpus_ids:
+        return list(payloads)
+
+    selected = []
+    wanted = set(corpus_ids)
+    for payload in payloads:
+        if payload["id"] in wanted:
+            selected.append(payload)
+
+    found = {payload["id"] for payload in selected}
+    missing = [corpus_id for corpus_id in corpus_ids if corpus_id not in found]
+    if missing:
+        missing_display = ", ".join(missing)
+        raise SystemExit(f"unknown corpus id(s): {missing_display}")
+    return selected
+
+
+def write_payloads(output_dir: Path, payloads: Sequence[dict]) -> List[Path]:
     output_dir.mkdir(parents=True, exist_ok=True)
 
     for stale_file in output_dir.glob("*.json"):
         stale_file.unlink()
 
-    for corpus in build_corpora():
-        payload = {
-            "id": corpus["corpus_id"],
-            "title": corpus["title"],
-            "description": corpus["description"],
-            "documents": render_documents(corpus),
-            "questions": render_questions(corpus),
-        }
-        output_path = output_dir / f"{corpus['corpus_id']}.json"
+    written_paths: List[Path] = []
+    for payload in payloads:
+        output_path = output_dir / f"{payload['id']}.json"
         output_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        written_paths.append(output_path)
+    return written_paths
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Generate deterministic Temple proof corpora.")
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=None,
+        help="Directory to write corpus JSON files into.",
+    )
+    parser.add_argument(
+        "--sample",
+        action="store_true",
+        help="Write only the small committed sample corpus set.",
+    )
+    parser.add_argument(
+        "--corpus-id",
+        action="append",
+        default=[],
+        help="Specific corpus id(s) to write. Repeat or pass a comma-separated list.",
+    )
+    args = parser.parse_args()
+
+    root = Path(__file__).resolve().parent
+    output_dir = args.output_dir
+    if output_dir is None:
+        output_dir = root / ("sample_corpora" if args.sample else "corpora")
+
+    payloads = build_payloads()
+    selected_ids = list(DEFAULT_SAMPLE_CORPUS_IDS if args.sample else ())
+    selected_ids.extend(parse_corpus_ids(args.corpus_id))
+    payloads = select_payloads(payloads, selected_ids)
+    if not payloads:
+        raise SystemExit("no corpora selected")
+
+    for output_path in write_payloads(output_dir, payloads):
         print(f"wrote {output_path}")
 
 

@@ -14,6 +14,7 @@ CONFIG_PATH = GLOBAL_HOME / "config.json"
 RUN_ROOT = GLOBAL_HOME / "runs"
 DEFAULT_CONTEXT_LIMIT = 4096
 DEFAULT_TIMEOUT_SECONDS = 120
+_CONFIG_CACHE: Optional[dict] = None
 VALUE_FLAGS = {
     "--dimensions",
     "--format",
@@ -32,18 +33,29 @@ def fail(message: str) -> None:
 
 
 def load_config() -> dict:
+    global _CONFIG_CACHE
+    if _CONFIG_CACHE is not None:
+        return _CONFIG_CACHE
     if not CONFIG_PATH.exists():
         fail("Temple is not configured yet. Run `temple` first.")
     try:
-        return json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+        _CONFIG_CACHE = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     except json.JSONDecodeError:
         fail("Temple config is invalid. Run `temple` again.")
+    return _CONFIG_CACHE
 
 
 def upstream_binary() -> str:
     value = str(load_config().get("upstream_binary", "")).strip()
     if not value:
         fail("Temple is missing the detected runtime path. Run `temple` again.")
+    return str(Path(value).resolve())
+
+
+def engine_binary() -> str:
+    value = str(load_config().get("engine_binary", "")).strip()
+    if not value:
+        fail("Temple is missing the C engine path. Run `temple` again.")
     return str(Path(value).resolve())
 
 
@@ -117,29 +129,32 @@ def resolve_run_targets(tokens: Sequence[str]) -> Tuple[Optional[str], Optional[
     return candidate, first_pos, None
 
 
-def build_monolith(prompt_text: str, model: str) -> str:
-    return (
-        f"MODEL: {model}\n"
-        "FLOW: INPUT -> MONOLITH -> VALIDATE -> MODEL -> OUTPUT\n\n"
-        "BEGIN_MONOLITH\n"
-        "[REQUEST_BYTES]\n"
-        f"{prompt_text}\n"
-        "END_MONOLITH\n"
+def build_monolith_with_engine(prompt_text: str, model: str) -> Tuple[str, str]:
+    completed = subprocess.run(
+        [engine_binary(), "runtime", "--model", model],
+        input=prompt_text,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
     )
+    if completed.returncode != 0:
+        message = completed.stderr.strip() or completed.stdout.strip() or "C engine failed"
+        raise RuntimeError(message)
+    monolith = completed.stdout
+    if not monolith.strip():
+        raise RuntimeError("C engine produced an empty monolith")
+    return monolith, "ok (c-engine)"
 
 
-def validate_monolith(monolith: str) -> Tuple[bool, str]:
-    if "BEGIN_MONOLITH" not in monolith or "END_MONOLITH" not in monolith:
-        return False, "monolith markers missing"
-    body = monolith.split("BEGIN_MONOLITH", 1)[1].split("END_MONOLITH", 1)[0].strip()
-    if not body:
-        return False, "monolith body is empty"
-    if "[REQUEST_BYTES]" not in body:
-        return False, "request bytes missing"
-    return True, "ok"
+def snapshots_enabled() -> bool:
+    value = str(os.environ.get("TEMPLE_ENABLE_SNAPSHOTS", "")).strip().lower()
+    return value in {"1", "true", "yes", "on"}
 
 
 def write_run_snapshot(argv: Sequence[str], prompt_text: str, monolith: str, output_text: str, validation: str) -> None:
+    if not snapshots_enabled():
+        return
     RUN_ROOT.mkdir(parents=True, exist_ok=True)
     run_dir = (RUN_ROOT / datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-%f")).resolve()
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -216,17 +231,18 @@ def execute_one_shot(
     model_index: Optional[int],
     prompt_index: Optional[int],
 ) -> int:
-    monolith = build_monolith(prompt_text, model)
-    valid, validation_message = validate_monolith(monolith)
-    validation = "ok" if valid else f"failed: {validation_message}"
-    if not valid:
-        write_run_snapshot(sys.argv[1:], prompt_text, monolith, validation + "\n", validation)
-        fail(f"Temple validation failed: {validation_message}")
+    try:
+        monolith, validation = build_monolith_with_engine(prompt_text, model)
+    except Exception as exc:
+        error_text = f"Temple C engine failed: {exc}\n"
+        sys.stderr.write(error_text)
+        write_run_snapshot(sys.argv[1:], prompt_text, "", error_text, f"failed: {exc}")
+        return 1
 
     try:
         output = call_ollama_api(
             model,
-            prompt_text,
+            monolith,
             context_limit=env_int("TEMPLE_CONTEXT_LIMIT", DEFAULT_CONTEXT_LIMIT),
             timeout_seconds=env_int("TEMPLE_TIMEOUT_SECONDS", DEFAULT_TIMEOUT_SECONDS),
         )

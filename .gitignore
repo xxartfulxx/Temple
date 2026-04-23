@@ -3,5 +3,10 @@ output/
 snapshots/
 benchmarks/results/
 proof/results/
+proof/corpora/
 __pycache__/
 *.pyc
+.stripped_runtime*.txt*
+.trace_test_files.txt*
+, curl
+, jq

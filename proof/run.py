@@ -9,6 +9,7 @@ import statistics
 import subprocess
 import time
 import urllib.request
+import urllib.error
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -28,6 +29,13 @@ DEFAULT_TIMEOUT_SECONDS = 120
 WARMUP_PROMPT = "Reply with only OK."
 AUDIT_SAMPLE_COUNT = 12
 TEMPLE_CONFIG_PATH = Path.home() / ".temple" / "config.json"
+TEMPLE_PROVIDER_KEYS_PATH = Path.home() / ".temple" / "provider_keys.json"
+OPENAI_DEFAULT_BASE_URL = "https://api.openai.com/v1/chat/completions"
+DEFAULT_OPENAI_KEY_PATH = Path(__file__).resolve().parent.parent / "key.txt"
+XAI_DEFAULT_BASE_URL = "https://api.x.ai/v1/chat/completions"
+DEFAULT_XAI_KEY_PATH = Path(__file__).resolve().parent.parent / "key.txt"
+ANTHROPIC_DEFAULT_BASE_URL = "https://api.anthropic.com/v1/messages"
+DEFAULT_ANTHROPIC_KEY_PATH = Path(__file__).resolve().parent.parent / "key.txt"
 
 
 @dataclass
@@ -397,6 +405,255 @@ def call_ollama(model: str, prompt: str, context_limit: int, timeout_seconds: in
     return data.get("response", "")
 
 
+def resolve_provider_api_key(backend: str, key_file: str | None) -> str:
+    if backend == "openai":
+        env_name = "OPENAI_API_KEY"
+        default_path = DEFAULT_OPENAI_KEY_PATH
+    elif backend == "xai":
+        env_name = "XAI_API_KEY"
+        default_path = DEFAULT_XAI_KEY_PATH
+    elif backend == "anthropic":
+        env_name = "ANTHROPIC_API_KEY"
+        default_path = DEFAULT_ANTHROPIC_KEY_PATH
+    else:
+        raise SystemExit(f"unsupported backend for API key resolution: {backend}")
+
+    env_value = os.environ.get(env_name, "").strip()
+    if env_value:
+        return env_value
+
+    if TEMPLE_PROVIDER_KEYS_PATH.exists():
+        try:
+            stored = json.loads(TEMPLE_PROVIDER_KEYS_PATH.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            stored = {}
+        if isinstance(stored, dict):
+            stored_value = stored.get(backend)
+            if isinstance(stored_value, str) and stored_value.strip():
+                return stored_value.strip()
+
+    candidate = Path(key_file).expanduser() if key_file else default_path
+    if candidate.exists():
+        value = candidate.read_text(encoding="utf-8").strip()
+        if value:
+            return value
+
+    raise SystemExit(
+        f"{backend} backend selected but no API key was found. "
+        f"Set {env_name}, run `temple --configure-providers`, or provide the matching key file flag."
+    )
+
+
+def extract_openai_response_text(data: Dict[str, object]) -> str:
+    choices = data.get("choices")
+    if not isinstance(choices, list) or not choices:
+        return ""
+    first = choices[0]
+    if not isinstance(first, dict):
+        return ""
+    message = first.get("message")
+    if not isinstance(message, dict):
+        return ""
+    content = message.get("content")
+    if isinstance(content, str):
+        return content
+    if not isinstance(content, list):
+        return ""
+
+    collected: List[str] = []
+    for block in content:
+        if isinstance(block, dict) and isinstance(block.get("text"), str):
+            collected.append(block["text"])
+    return "".join(collected)
+
+
+def call_openai_compatible_chat_completions(
+    provider_name: str,
+    model: str,
+    prompt: str,
+    timeout_seconds: int,
+    api_key: str,
+    base_url: str,
+) -> str:
+    payload = json.dumps(
+        {
+            "model": model,
+            "messages": [
+                {
+                    "role": "user",
+                    "content": prompt,
+                }
+            ],
+            "temperature": 0,
+        }
+    ).encode("utf-8")
+    request = urllib.request.Request(
+        base_url,
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}",
+        },
+    )
+    last_error: str | None = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout_seconds) as response:
+                data = json.load(response)
+            break
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")
+            last_error = f"{provider_name} request failed with HTTP {exc.code}: {detail}"
+            if exc.code in {429, 500, 502, 503, 504} and attempt < 2:
+                time.sleep(1.0 + attempt)
+                continue
+            raise SystemExit(last_error) from exc
+        except urllib.error.URLError as exc:
+            last_error = f"{provider_name} request failed: {exc}"
+            if attempt < 2:
+                time.sleep(1.0 + attempt)
+                continue
+            raise SystemExit(last_error) from exc
+    else:
+        raise SystemExit(last_error or f"{provider_name} request failed")
+
+    text = extract_openai_response_text(data)
+    if text.strip():
+        return text
+
+    error = data.get("error")
+    if isinstance(error, dict) and isinstance(error.get("message"), str):
+        raise SystemExit(f"{provider_name} request failed: {error['message']}")
+
+    raise SystemExit(f"{provider_name} request failed: response did not contain output text")
+
+
+def extract_anthropic_response_text(data: Dict[str, object]) -> str:
+    content = data.get("content")
+    if not isinstance(content, list):
+        return ""
+
+    collected: List[str] = []
+    for block in content:
+        if not isinstance(block, dict):
+            continue
+        if block.get("type") == "text" and isinstance(block.get("text"), str):
+            collected.append(block["text"])
+    return "".join(collected)
+
+
+def call_anthropic_messages(
+    model: str,
+    prompt: str,
+    timeout_seconds: int,
+    api_key: str,
+    base_url: str,
+) -> str:
+    payload = json.dumps(
+        {
+            "model": model,
+            "max_tokens": 64,
+            "temperature": 0,
+            "messages": [
+                {
+                    "role": "user",
+                    "content": prompt,
+                }
+            ],
+        }
+    ).encode("utf-8")
+    request = urllib.request.Request(
+        base_url,
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "x-api-key": api_key,
+            "anthropic-version": "2023-06-01",
+        },
+    )
+    last_error: str | None = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout_seconds) as response:
+                data = json.load(response)
+            break
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")
+            last_error = f"Anthropic request failed with HTTP {exc.code}: {detail}"
+            if exc.code in {429, 500, 502, 503, 504} and attempt < 2:
+                time.sleep(1.0 + attempt)
+                continue
+            raise SystemExit(last_error) from exc
+        except urllib.error.URLError as exc:
+            last_error = f"Anthropic request failed: {exc}"
+            if attempt < 2:
+                time.sleep(1.0 + attempt)
+                continue
+            raise SystemExit(last_error) from exc
+    else:
+        raise SystemExit(last_error or "Anthropic request failed")
+
+    text = extract_anthropic_response_text(data)
+    if text.strip():
+        return text
+
+    error = data.get("error")
+    if isinstance(error, dict) and isinstance(error.get("message"), str):
+        raise SystemExit(f"Anthropic request failed: {error['message']}")
+
+    raise SystemExit("Anthropic request failed: response did not contain output text")
+
+
+def call_backend(
+    backend: str,
+    model: str,
+    prompt: str,
+    context_limit: int,
+    timeout_seconds: int,
+    openai_api_key: str | None = None,
+    openai_base_url: str = OPENAI_DEFAULT_BASE_URL,
+    xai_api_key: str | None = None,
+    xai_base_url: str = XAI_DEFAULT_BASE_URL,
+    anthropic_api_key: str | None = None,
+    anthropic_base_url: str = ANTHROPIC_DEFAULT_BASE_URL,
+) -> str:
+    if backend == "ollama":
+        return call_ollama(model, prompt, context_limit, timeout_seconds)
+    if backend == "openai":
+        if not openai_api_key:
+            raise SystemExit("OpenAI backend selected but no API key was resolved.")
+        return call_openai_compatible_chat_completions(
+            "OpenAI",
+            model,
+            prompt,
+            timeout_seconds,
+            openai_api_key,
+            openai_base_url,
+        )
+    if backend == "xai":
+        if not xai_api_key:
+            raise SystemExit("xAI backend selected but no API key was resolved.")
+        return call_openai_compatible_chat_completions(
+            "xAI",
+            model,
+            prompt,
+            timeout_seconds,
+            xai_api_key,
+            xai_base_url,
+        )
+    if backend == "anthropic":
+        if not anthropic_api_key:
+            raise SystemExit("Anthropic backend selected but no API key was resolved.")
+        return call_anthropic_messages(
+            model,
+            prompt,
+            timeout_seconds,
+            anthropic_api_key,
+            anthropic_base_url,
+        )
+    raise SystemExit(f"unsupported backend: {backend}")
+
+
 def load_temple_runtime_config() -> Dict[str, object]:
     if not TEMPLE_CONFIG_PATH.exists():
         raise SystemExit(f"Temple config missing: {TEMPLE_CONFIG_PATH}. Run `temple` first.")
@@ -424,6 +681,7 @@ def call_temple_wrapper(
     env = dict(os.environ)
     env["TEMPLE_CONTEXT_LIMIT"] = str(context_limit)
     env["TEMPLE_TIMEOUT_SECONDS"] = str(timeout_seconds)
+    env["TEMPLE_ENABLE_SNAPSHOTS"] = "0"
     completed = subprocess.run(
         [str(wrapper_path), "run", model],
         input=prompt,
@@ -478,7 +736,9 @@ def build_prompt(question_text: str, context: str) -> str:
         "Copy the final answer exactly from the context when possible.\n"
         "If the answer is missing, reply with UNKNOWN.\n"
         "Reply with only the answer text. No JSON. No explanation. No full sentence.\n"
-        "The answer will usually be a code, room id, day id, sequence, or short proper name.\n\n"
+        "Match the answer type to the question.\n"
+        "If the question asks where, answer with the location phrase from the context, not a nearby codename, crate id, or other code.\n"
+        "The answer will usually be a code, room id, day id, place name, sequence, or short proper name.\n\n"
         "Example:\n"
         "Question: What alias was kept from the old brief?\n"
         "Context:\n"
@@ -491,6 +751,14 @@ def build_prompt(question_text: str, context: str) -> str:
         "[doc_y | Example | Shelf]\n"
         "The spare relay crystal was stored in ROOM-K7.\n"
         "Answer: ROOM-K7\n\n"
+        "Example:\n"
+        "Question: Where was the archives compact signed?\n"
+        "Context:\n"
+        "[doc_z | Example | Charter Link]\n"
+        "The archives compact was signed at Slate Reach after the storm season.\n"
+        "[doc_z | Example | Codename Slip]\n"
+        "The codename written on the separate slip was POLAR-82.\n"
+        "Answer: Slate Reach\n\n"
         f"Question: {question_text}\n\n"
         f"Context:\n{context}\n\n"
         "Answer:"
@@ -498,6 +766,7 @@ def build_prompt(question_text: str, context: str) -> str:
 
 
 def answer_question(
+    backend: str,
     model: str,
     pipeline: str,
     index: RetrievalIndex,
@@ -506,6 +775,12 @@ def answer_question(
     context_limit: int,
     timeout_seconds: int,
     temple_wrapper_path: Path | None = None,
+    openai_api_key: str | None = None,
+    openai_base_url: str = OPENAI_DEFAULT_BASE_URL,
+    xai_api_key: str | None = None,
+    xai_base_url: str = XAI_DEFAULT_BASE_URL,
+    anthropic_api_key: str | None = None,
+    anthropic_base_url: str = ANTHROPIC_DEFAULT_BASE_URL,
 ) -> Dict[str, object]:
     attempt_logs: List[Dict[str, object]] = []
     total_query_seconds = 0.0
@@ -548,7 +823,19 @@ def answer_question(
                 timeout_seconds,
             )
         else:
-            raw_output = call_ollama(model, prompt, context_limit, timeout_seconds)
+            raw_output = call_backend(
+                backend,
+                model,
+                prompt,
+                context_limit,
+                timeout_seconds,
+                openai_api_key=openai_api_key,
+                openai_base_url=openai_base_url,
+                xai_api_key=xai_api_key,
+                xai_base_url=xai_base_url,
+                anthropic_api_key=anthropic_api_key,
+                anthropic_base_url=anthropic_base_url,
+            )
         model_seconds = time.perf_counter() - model_started
 
         scoring_started = time.perf_counter()
@@ -807,6 +1094,18 @@ def verify_publication_freeze(current_manifest: Dict[str, object], frozen_manife
         raise SystemExit("publication freeze mismatch: corpus files or hashes changed")
 
 
+def load_corpus_paths(corpora_dir: Path) -> List[Path]:
+    corpus_paths = sorted(corpora_dir.glob("*.json"))
+    if corpus_paths:
+        return corpus_paths
+
+    raise SystemExit(
+        "no corpora found in "
+        f"{corpora_dir}. Regenerate the full local corpus set with "
+        "`python3 proof/regenerate.py corpora`."
+    )
+
+
 def run_cli_command(arguments: List[str]) -> str:
     result = subprocess.run(arguments, check=True, capture_output=True, text=True)
     return result.stdout.strip()
@@ -825,11 +1124,74 @@ def get_model_digest(model_name: str) -> str:
     raise SystemExit(f"unable to find model digest for {model_name}")
 
 
-def warm_model(model_name: str, context_limit: int, timeout_seconds: int) -> None:
-    call_ollama(model_name, WARMUP_PROMPT, context_limit, timeout_seconds)
+def get_backend_version(
+    backend: str,
+    openai_base_url: str,
+    xai_base_url: str,
+    anthropic_base_url: str,
+) -> str:
+    if backend == "ollama":
+        return get_ollama_version()
+    if backend == "openai":
+        return f"chat-completions:{openai_base_url}"
+    if backend == "xai":
+        return f"chat-completions:{xai_base_url}"
+    if backend == "anthropic":
+        return f"messages:{anthropic_base_url}"
+    raise SystemExit(f"unsupported backend: {backend}")
 
 
-def warm_temple_wrapper(wrapper_path: Path, model_name: str, context_limit: int, timeout_seconds: int) -> None:
+def get_backend_model_descriptor(
+    backend: str,
+    model_name: str,
+    openai_base_url: str,
+    xai_base_url: str,
+    anthropic_base_url: str,
+) -> str:
+    if backend == "ollama":
+        return get_model_digest(model_name)
+    if backend == "openai":
+        return f"{model_name} @ {openai_base_url}"
+    if backend == "xai":
+        return f"{model_name} @ {xai_base_url}"
+    if backend == "anthropic":
+        return f"{model_name} @ {anthropic_base_url}"
+    raise SystemExit(f"unsupported backend: {backend}")
+
+
+def warm_model(
+    backend: str,
+    model_name: str,
+    context_limit: int,
+    timeout_seconds: int,
+    openai_api_key: str | None = None,
+    openai_base_url: str = OPENAI_DEFAULT_BASE_URL,
+    xai_api_key: str | None = None,
+    xai_base_url: str = XAI_DEFAULT_BASE_URL,
+    anthropic_api_key: str | None = None,
+    anthropic_base_url: str = ANTHROPIC_DEFAULT_BASE_URL,
+) -> None:
+    call_backend(
+        backend,
+        model_name,
+        WARMUP_PROMPT,
+        context_limit,
+        timeout_seconds,
+        openai_api_key=openai_api_key,
+        openai_base_url=openai_base_url,
+        xai_api_key=xai_api_key,
+        xai_base_url=xai_base_url,
+        anthropic_api_key=anthropic_api_key,
+        anthropic_base_url=anthropic_base_url,
+    )
+
+
+def warm_temple_wrapper(
+    wrapper_path: Path,
+    model_name: str,
+    context_limit: int,
+    timeout_seconds: int,
+) -> None:
     call_temple_wrapper(wrapper_path, model_name, WARMUP_PROMPT, context_limit, timeout_seconds)
 
 
@@ -863,11 +1225,18 @@ def write_run_metadata(run_dir: Path, metadata: Dict[str, object]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Temple proof harness for baseline vs Temple retrieval.")
+    parser.add_argument("--backend", choices=("ollama", "openai", "xai", "anthropic"), default="ollama", help="Model backend to evaluate.")
     parser.add_argument("--model", default="qwen2.5:0.5b", help="Local Ollama model to use.")
     parser.add_argument("--max-attempts", type=int, default=3, help="Maximum retries per question.")
     parser.add_argument("--context-limit", type=int, default=DEFAULT_CONTEXT_LIMIT, help="Pinned Ollama num_ctx setting.")
     parser.add_argument("--timeout-seconds", type=int, default=DEFAULT_TIMEOUT_SECONDS, help="Per-request timeout for Ollama calls.")
     parser.add_argument("--publication-mode", action="store_true", help="Fail if the frozen publication corpus set has changed.")
+    parser.add_argument("--openai-key-file", help="Path to a file containing the OpenAI API key.")
+    parser.add_argument("--openai-base-url", default=OPENAI_DEFAULT_BASE_URL, help="OpenAI Chat Completions base URL.")
+    parser.add_argument("--xai-key-file", help="Path to a file containing the xAI API key.")
+    parser.add_argument("--xai-base-url", default=XAI_DEFAULT_BASE_URL, help="xAI Chat Completions base URL.")
+    parser.add_argument("--anthropic-key-file", help="Path to a file containing the Anthropic API key.")
+    parser.add_argument("--anthropic-base-url", default=ANTHROPIC_DEFAULT_BASE_URL, help="Anthropic Messages base URL.")
     parser.add_argument(
         "--installed-temple",
         action="store_true",
@@ -881,23 +1250,45 @@ def main() -> None:
     run_dir = root / "results" / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
 
+    corpus_paths = load_corpus_paths(corpora_dir)
     corpus_manifest = compute_corpus_manifest(corpora_dir)
     if args.publication_mode:
         frozen_manifest = load_publication_freeze(root)
         verify_publication_freeze(corpus_manifest, frozen_manifest)
 
-    corpora = [load_corpus(path) for path in sorted(corpora_dir.glob("*.json"))]
+    if args.backend in {"openai", "xai", "anthropic"} and args.installed_temple:
+        raise SystemExit(
+            f"{args.backend} backend broadening is currently supported through the proof harness path only. "
+            f"Do not combine --backend {args.backend} with --installed-temple."
+        )
+
+    corpora = [load_corpus(path) for path in corpus_paths]
     temple_config = load_temple_runtime_config() if args.installed_temple else None
     temple_wrapper_path = get_temple_wrapper_path(temple_config) if temple_config is not None else None
+    openai_api_key = resolve_provider_api_key("openai", args.openai_key_file) if args.backend == "openai" else None
+    xai_api_key = resolve_provider_api_key("xai", args.xai_key_file) if args.backend == "xai" else None
+    anthropic_api_key = resolve_provider_api_key("anthropic", args.anthropic_key_file) if args.backend == "anthropic" else None
 
     run_metadata = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "run_id": run_id,
         "benchmark_mode": BENCHMARK_MODE,
         "publication_mode": args.publication_mode,
+        "backend": args.backend,
         "model_name": args.model,
-        "model_digest": get_model_digest(args.model),
-        "ollama_version": get_ollama_version(),
+        "model_digest": get_backend_model_descriptor(
+            args.backend,
+            args.model,
+            args.openai_base_url,
+            args.xai_base_url,
+            args.anthropic_base_url,
+        ),
+        "backend_version": get_backend_version(
+            args.backend,
+            args.openai_base_url,
+            args.xai_base_url,
+            args.anthropic_base_url,
+        ),
         "temperature": 0,
         "context_limit": args.context_limit,
         "timeout_seconds": args.timeout_seconds,
@@ -916,13 +1307,35 @@ def main() -> None:
         },
         "comparison_target": BENCHMARK_MODE,
         "temple_execution_path": "installed-wrapper" if args.installed_temple else "internal-proof-shortcut",
-        "baseline_execution_path": "direct-ollama-api",
+        "baseline_execution_path": (
+            "direct-ollama-api"
+            if args.backend == "ollama"
+            else (
+                "openai-chat-completions-api"
+                if args.backend == "openai"
+                else ("xai-chat-completions-api" if args.backend == "xai" else "anthropic-messages-api")
+            )
+        ),
         "temple_wrapper_path": str(temple_wrapper_path) if temple_wrapper_path is not None else None,
         "temple_runtime_config_path": str(TEMPLE_CONFIG_PATH.resolve()) if args.installed_temple else None,
+        "openai_base_url": args.openai_base_url if args.backend == "openai" else None,
+        "xai_base_url": args.xai_base_url if args.backend == "xai" else None,
+        "anthropic_base_url": args.anthropic_base_url if args.backend == "anthropic" else None,
         "pipeline_order_by_corpus": [],
     }
 
-    warm_model(args.model, args.context_limit, args.timeout_seconds)
+    warm_model(
+        args.backend,
+        args.model,
+        args.context_limit,
+        args.timeout_seconds,
+        openai_api_key=openai_api_key,
+        openai_base_url=args.openai_base_url,
+        xai_api_key=xai_api_key,
+        xai_base_url=args.xai_base_url,
+        anthropic_api_key=anthropic_api_key,
+        anthropic_base_url=args.anthropic_base_url,
+    )
     if temple_wrapper_path is not None:
         warm_temple_wrapper(temple_wrapper_path, args.model, args.context_limit, args.timeout_seconds)
         run_metadata["order_control_method"] = (
@@ -949,6 +1362,7 @@ def main() -> None:
 
                 for question in corpus.questions:
                     result = answer_question(
+                        args.backend,
                         args.model,
                         pipeline,
                         index,
@@ -957,6 +1371,12 @@ def main() -> None:
                         args.context_limit,
                         args.timeout_seconds,
                         temple_wrapper_path=temple_wrapper_path,
+                        openai_api_key=openai_api_key,
+                        openai_base_url=args.openai_base_url,
+                        xai_api_key=xai_api_key,
+                        xai_base_url=args.xai_base_url,
+                        anthropic_api_key=anthropic_api_key,
+                        anthropic_base_url=args.anthropic_base_url,
                     )
 
                     row = {

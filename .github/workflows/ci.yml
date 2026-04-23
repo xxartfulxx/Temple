@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile Python entry points
+        run: python3 -m py_compile cli.py proof/run.py tests/test_contract.py
+
+      - name: Compile Temple C runtime
+        run: cc -O2 -std=c99 -Wall -Wextra -pedantic src/temple.c -o /tmp/temple_engine_ci
+
+      - name: Run contract tests
+        run: python3 -m unittest discover -s tests -v

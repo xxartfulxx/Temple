@@ -3,4 +3,24 @@ set -eu
 
 SELF_PATH=$(readlink -f -- "$0" 2>/dev/null || printf '%s' "$0")
 ROOT_DIR=$(CDPATH= cd -- "$(dirname -- "$SELF_PATH")" && pwd)
-exec python3 "$ROOT_DIR/cli.py" "$@"
+
+if [ "$#" -eq 0 ]; then
+    exec python3 "$ROOT_DIR/cli.py"
+fi
+
+case "$1" in
+    --*|-*)
+        exec python3 "$ROOT_DIR/cli.py" "$@"
+        ;;
+esac
+
+ENGINE_DIR="$ROOT_DIR/.temple/bin"
+ENGINE_BIN="$ENGINE_DIR/temple_engine"
+ENGINE_SRC="$ROOT_DIR/src/temple.c"
+
+if [ ! -x "$ENGINE_BIN" ] || [ "$ENGINE_SRC" -nt "$ENGINE_BIN" ]; then
+    mkdir -p "$ENGINE_DIR"
+    cc -O2 -std=c99 -Wall -Wextra -pedantic "$ENGINE_SRC" -o "$ENGINE_BIN"
+fi
+
+exec "$ENGINE_BIN" "$@"

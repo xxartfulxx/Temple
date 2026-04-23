@@ -1,76 +1,58 @@
 # Temple Proof Results
 
-This file is the committed summary of the strongest Temple benchmark evidence currently in the repo.
+This file is the stable repo-facing summary of what Temple has proved so far.
 
-The raw generated run directories under `proof/results/` are ignored by Git, so this file exists to make the public repo self-explanatory.
+The raw generated run directories under `proof/results/` are ignored by Git. This file exists so the repo still explains itself clearly.
 
 ## What These Results Mean
 
-Temple has strong evidence of improving **effective reasoning performance** on the frozen benchmark.
+Temple currently has evidence for two related claims:
 
-That means:
+1. the **real installed Temple runtime path** can beat a flat baseline on the frozen local benchmark
+2. the **Temple method** also broadens through multiple hosted API backends in the proof harness
 
-- higher exact-answer accuracy
-- fewer attempts on average
-- lower time to correct answer
+That does **not** mean:
 
-It does **not** mean:
-
-- permanent human-style learning
-- guaranteed wins on every real-world task
-- final proof for all future Temple versions
+- Temple wins everywhere
+- Temple has universal proof of learning
+- every provider or model family behaves the same way
+- the installed runtime already supports every API backend directly
 
 ## Benchmark Shape
 
-These results come from a frozen benchmark with:
+The main local benchmark is a frozen exact-answer benchmark with:
 
 - `50` corpora
-- `1000` exact-answer questions
+- `1000` questions
 - shared scoring
 - shared model settings
 - a declared `whole-pipeline-comparison`
 
-For the fairness and audit details, see:
+For the audit and fairness rules, see:
 
-- [FAIRNESS_CHECKLIST.md](FAIRNESS_CHECKLIST.md)
-- [BENCHMARK_AUDIT.md](BENCHMARK_AUDIT.md)
-- [SCORING_RULES.md](SCORING_RULES.md)
+- [FAIRNESS_CHECKLIST.md](/home/debbi/projects/temple/proof/FAIRNESS_CHECKLIST.md)
+- [BENCHMARK_AUDIT.md](/home/debbi/projects/temple/proof/BENCHMARK_AUDIT.md)
+- [SCORING_RULES.md](/home/debbi/projects/temple/proof/SCORING_RULES.md)
 
-## Audited Publication Baseline
+## Strongest Local Installed-Runtime Result
 
-This was the fairness-fixed publication-style benchmark proving the Temple method in the harness:
+The strongest current local result is the repeated installed-runtime slice for `gemma2:2b`:
 
-- Publication run id: `20260423-032041`
-- Model: `gemma2:2b`
-- Mode: `whole-pipeline-comparison`
+- batch id: `20260423-182722-repeat`
+- Temple execution path: `installed-wrapper`
+- runs: `3`
 
-Summary:
+Source files:
 
-| Pipeline | Exact % | Sec / Correct | Correct / Min | Avg Attempts |
-| --- | ---: | ---: | ---: | ---: |
-| Temple | 90.4 | 0.423 | 141.80 | 1.27 |
-| Baseline | 75.8 | 0.604 | 99.41 | 1.50 |
+- [aggregate_summary.txt](/home/debbi/projects/temple/proof/results/20260423-182722-repeat/aggregate_summary.txt)
+- [aggregate_results.json](/home/debbi/projects/temple/proof/results/20260423-182722-repeat/aggregate_results.json)
 
-This established that the Temple method outperformed the baseline under the frozen audited benchmark.
+Aggregate means:
 
-## Real Installed Temple Runtime
-
-After the runtime wrapper matured, the next question was more important:
-
-> Does the actual installed Temple program preserve the benchmark win, or was the result limited to the earlier internal proof path?
-
-To answer that, the benchmark was rerun with the Temple side routed through the **real installed Temple wrapper path**.
-
-## Installed Runtime Repeated Runs: `gemma2:2b`
-
-Batch id: `20260423-075506-repeat`  
-Temple execution path: `installed-wrapper`  
-Runs: `3`
-
-| Pipeline | Exact % Mean | Sec / Correct Mean | Correct / Min Mean | Avg Attempts Mean |
-| --- | ---: | ---: | ---: | ---: |
-| Temple | 90.4 | 0.488 | 124.517 | 1.272 |
-| Baseline | 76.1 | 0.495 | 122.561 | 1.505 |
+| Pipeline | Exact % Mean | Sec / Correct Mean | Correct / Min Mean |
+| --- | ---: | ---: | ---: |
+| Temple | 98.0 | 0.334 | 185.76 |
+| Baseline | 88.2 | 0.403 | 153.32 |
 
 Win summary:
 
@@ -81,61 +63,112 @@ Win summary:
 
 Interpretation:
 
-- the installed Temple runtime preserved the benchmark advantage
-- the win was stable across repeated frozen runs
+- the installed C-backed Temple runtime preserved the benchmark win
+- this is the strongest current repo-level local claim
 
-## Installed Runtime Repeated Runs: `qwen2.5:1.5b`
+## Additional Local Evidence
 
-Batch id: `20260423-083552-repeat`  
-Temple execution path: `installed-wrapper`  
-Runs: `2`
+Temple also previously won repeated installed-runtime runs on `qwen2.5:1.5b`.
 
-| Pipeline | Exact % Mean | Sec / Correct Mean | Correct / Min Mean | Avg Attempts Mean |
-| --- | ---: | ---: | ---: | ---: |
-| Temple | 51.7 | 0.860 | 69.779 | 1.998 |
-| Baseline | 40.5 | 0.874 | 68.616 | 2.230 |
+That second-family evidence still matters, but the `gemma2:2b` repeated slice above is the current strongest local summary to cite first.
 
-Win summary:
+## API Broadening
 
-- Temple won all primary metrics in `2/2` runs
-- Temple won exact rate in `2/2` runs
-- Temple won seconds per correct in `2/2` runs
-- Temple won correct answers per minute in `2/2` runs
+Temple’s method has also been checked through hosted providers in the proof harness.
 
-Interpretation:
+These are **not** installed-runtime claims. They are proof-harness backend broadening checks.
 
-- the installed Temple runtime also preserved the advantage on a second model family
+### OpenAI
+
+Run:
+
+- [openai_tiny20_summary.txt](/home/debbi/projects/temple/proof/results/20260423-191706-openai-tiny20/openai_tiny20_summary.txt)
+- [openai_tiny20_results.json](/home/debbi/projects/temple/proof/results/20260423-191706-openai-tiny20/openai_tiny20_results.json)
+
+Model: `gpt-4.1-mini`
+
+| Pipeline | Exact | Sec / Correct |
+| --- | ---: | ---: |
+| Temple | 20/20 | 0.988 |
+| Baseline | 18/20 | 1.666 |
+
+Result: Temple won accuracy and speed.
+
+### xAI
+
+Run:
+
+- [xai_tiny20_summary.txt](/home/debbi/projects/temple/proof/results/20260423-192455-xai-tiny20/xai_tiny20_summary.txt)
+- [xai_tiny20_results.json](/home/debbi/projects/temple/proof/results/20260423-192455-xai-tiny20/xai_tiny20_results.json)
+
+Model: `grok-3-mini`
+
+| Pipeline | Exact | Sec / Correct |
+| --- | ---: | ---: |
+| Temple | 20/20 | 7.265 |
+| Baseline | 18/20 | 12.333 |
+
+Result: Temple won accuracy and speed.
+
+### Anthropic
+
+Fast-tier result:
+
+- [anthropic_tiny20_summary.txt](/home/debbi/projects/temple/proof/results/20260423-194336-anthropic-haiku-tiny20/anthropic_tiny20_summary.txt)
+- [anthropic_tiny20_results.json](/home/debbi/projects/temple/proof/results/20260423-194336-anthropic-haiku-tiny20/anthropic_tiny20_results.json)
+
+Model: `claude-haiku-4-5-20251001`
+
+| Pipeline | Exact | Sec / Correct |
+| --- | ---: | ---: |
+| Temple | 20/20 | 1.101 |
+| Baseline | 18/20 | 1.655 |
+
+Result: Temple won accuracy and speed.
+
+Higher-capability slower-tier result:
+
+- [anthropic_tiny20_summary.txt](/home/debbi/projects/temple/proof/results/20260423-194028-anthropic-tiny20/anthropic_tiny20_summary.txt)
+- [anthropic_tiny20_results.json](/home/debbi/projects/temple/proof/results/20260423-194028-anthropic-tiny20/anthropic_tiny20_results.json)
+
+Model: `claude-sonnet-4-6`
+
+| Pipeline | Exact | Sec / Correct |
+| --- | ---: | ---: |
+| Temple | 20/20 | 4.995 |
+| Baseline | 18/20 | 2.594 |
+
+Result: Temple won accuracy, but lost on speed.
 
 ## Strongest Honest Claim
 
 The strongest honest repo-level claim right now is:
 
-> On the frozen Temple benchmark, the actual installed Temple runtime path repeatedly outperformed the no-Temple baseline on accuracy, attempts, and time-to-correct-answer across two tested local model families.
+> On the frozen Temple benchmark, the real installed C-backed Temple runtime repeatedly beat the no-Temple baseline on the tested local `gemma2:2b` slice, and the Temple method also showed successful backend broadening across OpenAI, xAI, and Anthropic in proof-harness API checks.
 
-That is hard evidence that the idea works on this benchmark.
+That is meaningful evidence.
+
+It is still narrower than a universal product claim.
 
 ## How To Reproduce
 
 From the repo root:
 
 ```bash
-python3 proof/run.py --model gemma2:2b --publication-mode --installed-temple
-python3 proof/repeat_runs.py --model gemma2:2b --runs 3 --publication-mode --installed-temple
-python3 proof/repeat_runs.py --model qwen2.5:1.5b --runs 2 --publication-mode --installed-temple
+python3 proof/regenerate.py corpora
+python3 proof/regenerate.py repeat --model gemma2:2b --runs 3 --publication-mode --installed-temple
+python3 proof/run.py --backend openai --model gpt-4.1-mini
+python3 proof/run.py --backend xai --model grok-3-mini
+python3 proof/run.py --backend anthropic --model claude-haiku-4-5-20251001
 ```
 
-Generated results will be written under:
-
-```text
-proof/results/
-```
-
-Those generated artifacts are not committed by default.
+Hosted API runs require the appropriate provider key.
 
 ## Scope Limits
 
-These results are strong, but the repo should stay honest:
+The repo should stay honest:
 
-- the benchmark corpora are synthetic and exact-answer oriented
-- Temple is currently proven here as a local runtime-plus-benchmark system, not as a universal theory of AI learning
-- broader product and benchmark work is still needed for code-generation proof, more datasets, and more runtime targets
+- the main frozen corpora are synthetic and exact-answer oriented
+- the local installed runtime claim is currently strongest on the `ollama` path
+- API broadening lives in the proof harness, not yet in the installed runtime surface
+- Temple has strong evidence here, but not universal proof for every workflow or runtime target

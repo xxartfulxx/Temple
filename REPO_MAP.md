@@ -25,6 +25,7 @@ The user entry point.
 The Temple configurator.
 
 - detects the real local runtime
+- compiles the C Temple engine from `src/temple.c`
 - lists available models
 - stores Temple global config
 - installs the wrapper into `~/.local/bin/`
@@ -35,9 +36,9 @@ The Temple configurator.
 The installed Temple interception path.
 
 - runs when normal `ollama` usage is routed through Temple
-- builds the Temple monolith from request bytes
-- validates the monolith
-- forwards the request to the configured model runtime
+- resolves the active model/runtime path
+- invokes the compiled C engine to build and validate the Temple monolith
+- forwards the validated monolith to the configured model runtime
 - records run snapshots under `~/.temple/runs/`
 
 ## Proof
@@ -94,9 +95,9 @@ This directory is intentionally ignored by Git. It is meant for local reruns and
 
 ### `src/temple.c`
 
-Earlier C/TCC-era Temple backbone work.
+The live C Temple engine.
 
-This is the older monolith-first prototype path that helped shape the idea before the current runtime wrapper direction.
+This is the runtime monolith/validation engine used by the installed Temple wrapper.
 
 ### `benchmarks/`
 

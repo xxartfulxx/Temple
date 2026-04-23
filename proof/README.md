@@ -4,10 +4,14 @@ This harness measures whether Temple gets to exact correct answers faster than a
 
 For the committed summary of what the strongest current runs actually showed, read [RESULTS.md](RESULTS.md) first.
 
-The corpus set is deterministic and can be regenerated with:
+In installed-runtime mode, the Temple side now routes through the compiled C engine from `src/temple.c`, with the wrapper layer handling setup and orchestration around it.
+
+The repo keeps only a small committed sample corpus set in `proof/sample_corpora/`.
+
+The full benchmark corpus set is deterministic and can be regenerated locally with:
 
 ```bash
-python3 proof/build_corpora.py
+python3 proof/regenerate.py corpora
 ```
 
 ## What changes between pipelines
@@ -26,19 +30,19 @@ Temple only wins if it improves exact correctness while also reducing the time r
 ## Run
 
 ```bash
-python3 proof/run.py --model qwen2.5:0.5b
+python3 proof/regenerate.py run --model qwen2.5:0.5b
 ```
 
 To test the real installed Temple runtime path instead of the internal proof shortcut:
 
 ```bash
-python3 proof/run.py --model gemma2:2b --publication-mode --installed-temple
+python3 proof/regenerate.py run --model gemma2:2b --publication-mode --installed-temple
 ```
 
 To repeat the frozen benchmark and aggregate stability over multiple runs:
 
 ```bash
-python3 proof/repeat_runs.py --model gemma2:2b --runs 3 --publication-mode --installed-temple
+python3 proof/regenerate.py repeat --model gemma2:2b --runs 3 --publication-mode --installed-temple
 ```
 
 Results are written to:
@@ -54,4 +58,4 @@ Repeat batches are written to:
 
 ## Current benchmark shape
 
-The included corpora are synthetic and exact-answer on purpose. They are designed to test retrieval, cross-reference handling, and answer precision before we scale up to larger or noisier corpora.
+The committed sample corpora and the regenerated full corpora are synthetic and exact-answer on purpose. They are designed to test retrieval, cross-reference handling, and answer precision before we scale up to larger or noisier corpora.
