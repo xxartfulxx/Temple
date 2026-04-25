@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Temple Scale Proof</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Temple Scale Proof</p>
+          <h1>Near-zero startup at scale. Lower waste. Far less data moved.</h1>
+          <p class="lede">
+            This page is a public proof surface, not a public runtime. It shows the strongest
+            current scaling results we can stand behind without disclosing the private live
+            training system or the implementation details that make it work.
+          </p>
+        </div>
+        <div class="hero-proof">
+          <article class="proof-card">
+            <span>~100k First Batch</span>
+            <strong>0.050s</strong>
+            <small>Temple versus 2.434s for the baseline in the same fair run.</small>
+          </article>
+          <article class="proof-card">
+            <span>~100k Throughput</span>
+            <strong>4986.644 ex/s</strong>
+            <small>Temple versus 515.727 ex/s for the baseline.</small>
+          </article>
+          <article class="proof-card">
+            <span>Audit And Fairness</span>
+            <strong>PASS</strong>
+            <small>Same model, dataset family, backend, hyperparameters, and scoring rules.</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="grid">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Scale Curve</p>
+              <h2>What Held Up</h2>
+            </div>
+          </div>
+          <div class="metric-grid">
+            <article class="metric">
+              <span>Startup</span>
+              <strong>0.060s → 0.050s</strong>
+              <small>Temple first batch stayed effectively flat from ~10k to ~100k train examples.</small>
+            </article>
+            <article class="metric">
+              <span>Padding Waste</span>
+              <strong>0.019 → 0.018</strong>
+              <small>Temple waste stayed low while the baseline stayed around 0.129 to 0.130.</small>
+            </article>
+            <article class="metric">
+              <span>Throughput</span>
+              <strong>2354 → 4987 ex/s</strong>
+              <small>Temple throughput improved as scale increased instead of collapsing.</small>
+            </article>
+            <article class="metric">
+              <span>Quality</span>
+              <strong>Matched</strong>
+              <small>Exact match stayed tied at 0.0 / 0.0 in these benchmark runs.</small>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Fairness Boundary</p>
+              <h2>What Was Held Constant</h2>
+            </div>
+          </div>
+          <div class="fairness-stack">
+            <article class="fairness-item">
+              <div>
+                <span class="fairness-label">Check</span>
+                <strong>Base model</strong>
+              </div>
+              <span class="fairness-badge pass">YES</span>
+            </article>
+            <article class="fairness-item">
+              <div>
+                <span class="fairness-label">Check</span>
+                <strong>Dataset family and version</strong>
+              </div>
+              <span class="fairness-badge pass">YES</span>
+            </article>
+            <article class="fairness-item">
+              <div>
+                <span class="fairness-label">Check</span>
+                <strong>Training backend</strong>
+              </div>
+              <span class="fairness-badge pass">YES</span>
+            </article>
+            <article class="fairness-item">
+              <div>
+                <span class="fairness-label">Check</span>
+                <strong>Hyperparameters</strong>
+              </div>
+              <span class="fairness-badge pass">YES</span>
+            </article>
+            <article class="fairness-item">
+              <div>
+                <span class="fairness-label">Check</span>
+                <strong>Only intended change: data path</strong>
+              </div>
+              <span class="fairness-badge pass">YES</span>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel wide-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Scaled Runs</p>
+            <h2>Two Public Proof Points</h2>
+          </div>
+        </div>
+        <div class="scale-grid">
+          <article class="scale-card">
+            <span class="provider-label">~10k Train Examples</span>
+            <strong class="provider-title">Temple stayed fast and lean</strong>
+            <small class="provider-copy">Temple first batch: 0.060s vs baseline 0.432s</small>
+            <small class="provider-copy">Temple throughput: 2354.376 ex/s vs baseline 420.715 ex/s</small>
+            <small class="provider-copy">Temple bytes read: 217,938 vs baseline 5,559,424</small>
+            <small class="provider-copy">Temple padding waste: 0.019 vs baseline 0.130</small>
+          </article>
+          <article class="scale-card">
+            <span class="provider-label">~100k Train Examples</span>
+            <strong class="provider-title">Temple's advantage grew under scale</strong>
+            <small class="provider-copy">Temple first batch: 0.050s vs baseline 2.434s</small>
+            <small class="provider-copy">Temple throughput: 4986.644 ex/s vs baseline 515.727 ex/s</small>
+            <small class="provider-copy">Temple bytes read: 2,196,046 vs baseline 56,122,496</small>
+            <small class="provider-copy">Temple padding waste: 0.018 vs baseline 0.129</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="grid lower">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Strongest Honest Claim</p>
+              <h2>What This Public Page Is Showing</h2>
+            </div>
+          </div>
+          <blockquote class="claim">
+            On fair Hugging Face-backed scaling runs at roughly 10k and 100k train examples, Temple
+            kept startup near zero, kept padding waste low, read and stored far less data than the
+            baseline, and substantially increased training-feed throughput.
+          </blockquote>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Not Public Here</p>
+              <h2>Deliberate Limits</h2>
+            </div>
+          </div>
+          <ul class="limits">
+            <li>This page does not expose a live control plane or training backend.</li>
+            <li>This page does not disclose the private runtime implementation details.</li>
+            <li>This page does not publish the internal benchmark machinery.</li>
+            <li>This page shows proof and boundaries, not a copyable blueprint.</li>
+          </ul>
+        </section>
+      </section>
+
+      <section class="panel wide-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Private Live System</p>
+            <h2>Demonstration Exists, But Is Not Published Here</h2>
+          </div>
+        </div>
+        <div class="private-note">
+          <p>
+            A separate private runtime exists for live training, live Matrix activity, immutable
+            version review, and constant A/B demonstration. That private system is used for live
+            demonstrations. This public page intentionally shows the results without disclosing the
+            runtime itself.
+          </p>
+          <div class="note-pills">
+            <span>Scale proof only</span>
+            <span>No public live controls</span>
+            <span>Private runtime retained</span>
+            <span>Controlled access</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

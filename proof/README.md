@@ -56,6 +56,31 @@ Repeat batches are written to:
 - `proof/results/<batch_id>-repeat/aggregate_summary.txt`
 - `proof/results/<batch_id>-repeat/aggregate_results.json`
 
+## One-Page Proof Site
+
+A public-facing one-page proof site now lives under:
+
+- `proof/site/index.html`
+
+To serve it locally:
+
+```bash
+python3 proof/serve_site.py
+```
+
+Then open:
+
+```text
+http://127.0.0.1:8088
+```
+
+The site is intentionally public-safe:
+
+- it shows scaling-proof claims at roughly 10k and 100k train examples
+- it shows fairness and audit posture
+- it does not expose a public live runtime or control plane
+- it does not disclose the private live runtime details
+
 ## Current benchmark shape
 
 The committed sample corpora and the regenerated full corpora are synthetic and exact-answer on purpose. They are designed to test retrieval, cross-reference handling, and answer precision before we scale up to larger or noisier corpora.
